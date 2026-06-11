@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ESCRIBIA Científico - Guía para artículos científicos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ========== ESTILOS COMPLETOS (se mantienen igual que en tu versión) ========== */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --p:#534AB7;--pd:#3C3489;--pl:#EEEDFE;--pm:#7F77DD;
+  --g:#1D9E75;--gl:#E1F5EE;
+  --amber:#B45309;--ambl:#FEF3C7;
+  --bg:#FAFAF8;--bg2:#F4F3FF;--bg3:#EAE8FF;
+  --tx:#18163A;--tx2:#3B3870;--tx3:#6B68A0;
+  --bd:#C8C5EE;--bd2:#A8A4E0;
+  --warn:#FEF3C7;--warnb:#B45309;
+  --err:#FEE2E2;--errb:#DC2626;
+  --ok:#D1FAE5;--okb:#059669;
+  --fs:16px;--rad:14px;--rad2:10px;--rad3:26px;
+  --inter:'Inter',sans-serif;
+  --lora:'Lora',serif;
+}
+body{font-family:var(--inter);background:var(--bg);color:var(--tx);min-height:100vh;font-size:var(--fs);line-height:1.75}
+.progress-bar{background:#fff;border-bottom:1px solid var(--bd);padding:8px 20px;display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none}
+.progress-bar::-webkit-scrollbar{display:none}
+.prog-step{display:flex;align-items:center;gap:4px;white-space:nowrap}
+.prog-dot{width:26px;height:26px;border-radius:50%;border:2px solid var(--bd);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;color:var(--tx3);background:#fff;transition:.2s;flex-shrink:0}
+.prog-dot.done{background:var(--g);border-color:var(--g);color:#fff;cursor:pointer}
+.prog-dot.done:hover{transform:scale(1.1)}
+.prog-dot.active{background:var(--p);border-color:var(--p);color:#fff}
+.prog-label{font-size:11px;color:var(--tx3);font-weight:500}
+.prog-label.active{color:var(--p);font-weight:700}
+.prog-sep{width:16px;height:2px;background:var(--bd);flex-shrink:0}
+.prog-sep.done{background:var(--g)}
+.hdr{background:var(--p);padding:12px 20px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(83,74,183,.3)}
+.hdr-owl{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.hdr-title{color:#fff;font-size:20px;font-weight:800;letter-spacing:-.5px}
+.hdr-sub{color:rgba(255,255,255,.72);font-size:11px;margin-top:1px}
+.pbadge{margin-left:auto;background:rgba(255,255,255,.22);color:#fff;padding:4px 13px;border-radius:var(--rad3);font-size:11px;font-weight:700;white-space:nowrap}
+.fctrls{display:flex;gap:4px;margin-left:8px}
+.fbtn{background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;cursor:pointer;padding:4px 9px;font-size:12px;font-weight:700;transition:.15s;font-family:var(--inter)}
+.fbtn:hover{background:rgba(255,255,255,.35)}
+.main{display:flex;flex-direction:column;height:calc(100vh - 104px)}
+.chat-area{flex:0 1 auto;max-height:54vh;overflow-y:auto;padding:20px 20px 8px;scroll-behavior:smooth}
+.ctrl-area{background:#fff;border-top:2px solid var(--bd);padding:16px 20px;max-height:62vh;overflow-y:auto}
+.msg{margin-bottom:18px;animation:fi .2s ease}
+@keyframes fi{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+.msg-ia .sender{font-size:11px;font-weight:700;color:var(--p);text-transform:uppercase;letter-spacing:.6px;margin-bottom:5px;display:flex;align-items:center;gap:7px}
+.msg-ia .sender::after{content:'';flex:1;height:1px;background:var(--bd)}
+.msg-ia .text{font-size:var(--fs);color:var(--tx);line-height:1.85}
+.msg-user{padding-left:18px;border-left:3px solid var(--pm)}
+.msg-user .sender{font-size:11px;font-weight:700;color:var(--tx3);margin-bottom:3px;text-transform:uppercase;letter-spacing:.5px}
+.msg-user .text{font-size:var(--fs);color:var(--tx2);font-style:italic;line-height:1.75;font-family:var(--lora)}
+.explain{font-family:var(--lora);font-size:15px;color:var(--tx2);line-height:1.9;background:var(--bg2);border-left:4px solid var(--pm);padding:12px 16px;border-radius:0 var(--rad2) var(--rad2) 0;margin:8px 0 12px}
+.explain-toggle{display:inline-flex;align-items:center;gap:5px;font-size:13px;color:var(--p);font-weight:600;cursor:pointer;padding:4px 10px;border:1.5px solid var(--pm);border-radius:var(--rad3);background:var(--pl);margin-bottom:8px;font-family:var(--inter)}
+.explain-toggle:hover{background:var(--p);color:#fff}
+.pill{background:#fff;border:2.5px solid var(--p);color:var(--p);padding:10px 22px;border-radius:var(--rad3);font-size:var(--fs);font-weight:700;cursor:pointer;transition:.15s;font-family:var(--inter);line-height:1.3}
+.pill:hover{background:var(--pl);transform:translateY(-1px);box-shadow:0 2px 8px rgba(83,74,183,.2)}
+.pill.prim{background:var(--p);color:#fff}
+.pill.prim:hover{background:var(--pd)}
+.pill:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+.pill.sm{padding:7px 15px;font-size:14px}
+.pill.xs{padding:5px 11px;font-size:12px}
+.pill.green.prim{background:var(--g);color:#fff;border-color:var(--g)}
+.pill.amber.prim{background:var(--amber);color:#fff;border-color:var(--amber)}
+.pill.amber{border-color:var(--amber);color:var(--amber)}
+input[type=text],textarea,select{width:100%;background:#fff;border:2px solid var(--bd2);border-radius:var(--rad2);padding:11px 14px;font-size:var(--fs);color:var(--tx);outline:none;font-family:var(--inter);transition:border .15s,box-shadow .15s}
+input[type=text]:focus,textarea:focus{border-color:var(--p);box-shadow:0 0 0 3px rgba(83,74,183,.15)}
+textarea{resize:vertical;min-height:80px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.lbl{font-size:14px;color:var(--tx2);font-weight:700;margin-bottom:7px;font-family:var(--inter)}
+.divider{height:2px;background:var(--bd);margin:12px 0}
+.hint{background:var(--pl);border:2px solid var(--pm);border-radius:var(--rad2);padding:11px 14px;font-size:14px;color:var(--tx2);border-left:5px solid var(--p);margin-bottom:10px}
+.ok-b{background:var(--ok);border:2px solid var(--okb);border-radius:var(--rad2);padding:11px 14px;font-size:14px}
+.warn-b{background:var(--warn);border:2px solid var(--warnb);border-radius:var(--rad2);padding:11px 14px;font-size:14px}
+.err-b{background:var(--err);border:2px solid var(--errb);border-radius:var(--rad2);padding:11px 14px;font-size:14px}
+.spin-wrap{display:inline-flex;align-items:center;gap:8px;color:var(--tx3);font-size:14px;font-style:italic;font-family:var(--lora)}
+.spin{display:inline-block;width:15px;height:15px;border:2.5px solid var(--pm);border-top-color:transparent;border-radius:50%;animation:sp .7s linear infinite;flex-shrink:0}
+@keyframes sp{to{transform:rotate(360deg)}}
+.enf-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.enf-card{background:#fff;border:2.5px solid var(--bd);border-radius:var(--rad2);padding:12px 14px;cursor:pointer;transition:.15s;position:relative}
+.enf-card:hover{border-color:var(--pm);background:var(--pl)}
+.enf-card.sel{border-color:var(--p);background:var(--pl);box-shadow:0 0 0 3px rgba(83,74,183,.15)}
+.enf-card .echeck{position:absolute;top:8px;right:10px;font-size:16px;display:none}
+.enf-card.sel .echeck{display:block}
+.etit{font-weight:700;font-size:14px;color:var(--p);margin-bottom:3px}
+.edesc{font-size:12px;color:var(--tx3);line-height:1.5;font-family:var(--lora);font-style:italic}
+.net-container{position:relative;width:100%;height:500px;border:2px solid var(--bd);border-radius:var(--rad);overflow:hidden;background:var(--bg2);cursor:grab}
+.net-container:active{cursor:grabbing}
+.net-container svg{position:absolute}
+#tt{position:fixed;background:rgba(20,16,60,.95);color:#fff;padding:10px 14px;border-radius:var(--rad2);font-size:13px;max-width:260px;pointer-events:none;z-index:500;display:none;line-height:1.6;box-shadow:0 4px 18px rgba(0,0,0,.35);font-family:var(--inter)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.chip{background:var(--p);color:#fff;padding:5px 13px;border-radius:var(--rad3);font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px}
+.chip .rm{cursor:pointer;opacity:.75;font-size:14px}
+.idea-chip{background:var(--gl);border:2px solid var(--g);color:#0F6E56;padding:5px 13px;border-radius:var(--rad3);font-size:13px;font-weight:600;cursor:grab;user-select:none;transition:.15s;font-family:var(--inter)}
+.idea-chip:hover{background:var(--g);color:#fff}
+.tipo-tabs{display:flex;gap:0;margin-bottom:12px;border:2px solid var(--bd);border-radius:var(--rad2);overflow:hidden}
+.tipo-tab{flex:1;padding:9px;text-align:center;font-size:13px;font-weight:600;cursor:pointer;background:var(--bg2);color:var(--tx3);transition:.15s;font-family:var(--inter)}
+.tipo-tab.active{background:var(--p);color:#fff}
+.tipo-pool{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tipo-tag{background:#fff;border:2px solid var(--bd2);color:var(--tx2);padding:7px 14px;border-radius:var(--rad3);font-size:13px;font-weight:600;cursor:grab;transition:.15s;user-select:none;font-family:var(--inter)}
+.tipo-tag:hover{border-color:var(--p);color:var(--p);background:var(--pl)}
+.tipo-tag.tt-sel{border-color:var(--p);color:#fff;background:var(--p);box-shadow:0 0 0 3px var(--pl)}
+.sec-drop{border:2.5px dashed var(--bd2);border-radius:var(--rad2);padding:10px 14px;min-height:46px;transition:.15s;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sec-drop.over{border-color:var(--p);background:var(--pl)}
+.sec-drop .assigned{background:var(--p);color:#fff;padding:4px 12px;border-radius:var(--rad3);font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px}
+.cotejo-table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+.cotejo-table th{background:var(--p);color:#fff;padding:9px 12px;text-align:left;font-weight:700;font-family:var(--inter)}
+.cotejo-table td{padding:9px 12px;border-bottom:1px solid var(--bd);vertical-align:top}
+.cotejo-table tr:nth-child(even) td{background:var(--bg2)}
+.cotejo-hint{font-family:var(--lora);font-style:italic;font-size:13px;color:var(--tx3);padding:6px 12px;background:var(--ambl);border-radius:var(--rad2);margin-top:5px;display:none}
+.cotejo-hint.show{display:block}
+.conoc-wrap{background:var(--bg);border:2px solid var(--bd);border-radius:var(--rad);padding:14px;max-height:300px;overflow-y:auto;margin-bottom:12px}
+.cm-ia .cs{font-size:11px;font-weight:700;color:var(--p);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}
+.cm-ia .ct{font-size:14px;color:var(--tx);line-height:1.8;margin-bottom:12px}
+.cm-us{padding-left:14px;border-left:3px solid var(--pm);margin-bottom:12px}
+.cm-us .cs{font-size:11px;font-weight:700;color:var(--tx3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}
+.cm-us .ct{font-size:14px;color:var(--tx2);font-style:italic;font-family:var(--lora);line-height:1.75}
+.list-item{background:#fff;border:2px solid var(--bd);border-radius:var(--rad2);padding:12px 14px;margin-bottom:8px;display:flex;align-items:flex-start;gap:12px;transition:.15s;cursor:pointer}
+.list-item:hover{border-color:var(--pm);background:var(--pl)}
+.list-item.sel{border-color:var(--p);background:var(--pl)}
+.list-item .li-check{width:22px;height:22px;border-radius:50%;border:2px solid var(--bd2);display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;transition:.15s}
+.list-item.sel .li-check{background:var(--p);border-color:var(--p);color:#fff}
+.li-label{font-weight:700;font-size:14px;color:var(--tx);margin-bottom:2px}
+.li-desc{font-size:13px;color:var(--tx3);font-family:var(--lora);font-style:italic}
+.li-tipo{font-size:11px;background:var(--bg2);border:1.5px solid var(--bd);border-radius:var(--rad3);padding:2px 9px;color:var(--tx3);margin-top:4px;display:inline-block}
+.srch-card{background:#fff;border:2px solid var(--bd);border-radius:var(--rad2);padding:14px;margin-bottom:10px}
+.srch-tit{font-weight:700;font-size:14px;color:var(--p);margin-bottom:5px}
+.srch-meta{font-size:13px;color:var(--tx3);margin-bottom:4px}
+.srch-desc{font-family:var(--lora);font-style:italic;font-size:13px;color:var(--tx2);margin-bottom:8px}
+.srch-links{display:flex;flex-wrap:wrap;gap:6px}
+.srch-links a{font-size:12px;padding:4px 10px;border-radius:var(--rad3);background:var(--bg2);border:2px solid var(--bd);color:var(--p);text-decoration:none;font-weight:600;transition:.15s}
+.srch-links a:hover{background:var(--pl);border-color:var(--pm)}
+.aliento{background:linear-gradient(135deg,var(--p),var(--pm));color:#fff;border-radius:var(--rad2);padding:10px 16px;font-size:14px;margin:8px 0;font-family:var(--lora);font-style:italic}
+</style>
+</head>
+<body>
+<div id="tt"></div>
+<div class="hdr">
+  <div class="hdr-owl"><svg width="22" height="22" viewBox="0 0 38 38" fill="none"><ellipse cx="19" cy="21" rx="11" ry="10" fill="rgba(255,255,255,.18)"/><circle cx="14" cy="17" r="4.5" fill="#fff"/><circle cx="24" cy="17" r="4.5" fill="#fff"/><circle cx="14" cy="17" r="2.8" fill="#3C3489"/><circle cx="24" cy="17" r="2.8" fill="#3C3489"/><circle cx="14.8" cy="16.2" r="1" fill="#fff"/><circle cx="24.8" cy="16.2" r="1" fill="#fff"/><path d="M16 24 Q19 26.5 22 24" stroke="rgba(255,255,255,.75)" stroke-width="1.2" fill="none" stroke-linecap="round"/><path d="M10 11 L14 15 M28 11 L24 15" stroke="rgba(255,255,255,.6)" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+  <div><div class="hdr-title">ESCRIBIA</div><div class="hdr-sub">Tu guía para escribir artículos científicos — UNAE</div></div>
+  <div class="fctrls"><button class="fbtn" onclick="chgF(-1)">A−</button><button class="fbtn" onclick="chgF(0)">A</button><button class="fbtn" onclick="chgF(1)">A+</button></div>
+  <div class="pbadge" id="pb">Preescritura</div>
+</div>
+<div class="progress-bar" id="progbar"></div>
+<div class="main"><div class="chat-area" id="chat"></div><div class="ctrl-area" id="ctrl"></div></div>
+
+<script>
+// ========== CONSTANTES ==========
+const STEPS=['Tema','Tipo de estudio','Pregunta','Enfoque','Delimitar','Título','Antecedentes','Proponer','Red','Metodología','Secciones','Fuentes','Cotejo','Informe','Escritura','Revisión'];
+const TIPOS_EXP=[
+  {id:'def',label:'Definición conceptual',desc:'Define y delimita los conceptos o variables clave del estudio.',ej:'Ej: "Se entiende por deserción escolar el proceso por el cual un estudiante abandona…"'},
+  {id:'ant',label:'Antecedentes empíricos',desc:'Sintetiza estudios previos relacionados, citando autor y año.',ej:'Ej: "Pérez (2021) encontró que…"'},
+  {id:'teo',label:'Marco teórico / Modelo',desc:'Explica la teoría o modelo que sustenta la investigación.',ej:'Ej: "Según la teoría de…, el fenómeno se explica porque…"'},
+  {id:'ctx',label:'Marco contextual',desc:'Describe el contexto, lugar o población del estudio.',ej:'Ej: "La institución educativa se ubica en…"'},
+  {id:'norm',label:'Marco legal / normativo',desc:'Presenta la normativa o políticas relacionadas, si aplica.',ej:'Ej: "La LOEI establece en su artículo…"'}
+];
+const TIPOS_ARG=[
+  {id:'ind',label:'Diseño cuantitativo descriptivo',desc:'Describe características, niveles o frecuencias de variables sin manipularlas.',ej:'Ej: "Se midió el nivel de… en la población estudiada."'},
+  {id:'ded',label:'Diseño correlacional',desc:'Analiza la relación o asociación entre dos o más variables.',ej:'Ej: "Se analizó la relación entre el uso de X y el nivel de Y."'},
+  {id:'aut',label:'Estudio de caso (cualitativo)',desc:'Analiza en profundidad un caso o un número reducido de casos.',ej:'Ej: "Se estudió en profundidad el caso de la institución…"'},
+  {id:'ejm',label:'Diseño cuasi-experimental',desc:'Compara grupos antes y después de una intervención, sin asignación aleatoria.',ej:'Ej: "Se aplicó una intervención a un grupo y se comparó con otro."'},
+  {id:'cef',label:'Diseño mixto secuencial',desc:'Combina recolección y análisis de datos cuantitativos y cualitativos en fases.',ej:'Ej: "Primero se aplicó una encuesta y luego entrevistas para profundizar…"'}
+];
+const TODOS_TIPOS=[...TIPOS_EXP,...TIPOS_ARG];
+const COTEJO_ITEMS=[
+  'La pregunta de investigación es clara, específica y está delimitada en cuanto a población, lugar y tiempo.',
+  'El título refleja con precisión las variables, el contexto y el alcance del estudio.',
+  'Los apartados del marco teórico/antecedentes guardan relación directa con la pregunta de investigación.',
+  'Existe una organización lógica del marco teórico, de lo general (definiciones, teorías) a lo específico (antecedentes empíricos, contexto).',
+  'El diseño metodológico propuesto es coherente con el tipo de estudio, la pregunta y los objetivos.',
+  'Se identifican fuentes académicas pertinentes y actualizadas para sustentar el marco teórico.'
+];
+const COTEJO_HINTS=[
+  'Revisa que la pregunta incluya con claridad qué, quién (población), dónde (lugar) y cuándo (tiempo).',
+  'Verifica que el título mencione las variables o el fenómeno central y el contexto del estudio.',
+  'Vuelve al marco teórico y verifica que cada apartado responda directamente a la pregunta de investigación.',
+  'Ordena los apartados de lo general (definiciones, teorías) a lo específico (antecedentes, contexto, normativa).',
+  'Revisa que el diseño metodológico elegido permita responder realmente a tu pregunta de investigación.',
+  'Cuenta tus fuentes: ¿son recientes (últimos 5 años) y provienen de bases académicas confiables?'
+];
+const SPINMSGS={
+  default:['Pensando…','Un momento…'],
+  search:['Buscando en fuentes académicas…','Revisando Redalyc y Dialnet…'],
+  subtemas:['Generando apartados de marco teórico…','Analizando tu tema…'],
+  coherencia:['Evaluando coherencia…'],
+  enfoques:['Generando enfoques…'],
+  titulo:['Revisando título…']
+};
+const ALIENTOS=[
+  '¡Vas muy bien! Ya tienes la columna vertebral de tu artículo científico.',
+  'Excelente trabajo. Cada paso que das es investigación real.',
+  'Muy bien explorado. Ahora tienes ideas concretas para tu marco teórico.',
+  '¡Genial! El esquema de tu artículo está tomando forma.',
+  'Un buen esquema metodológico es la mitad del camino.'
+];
+
+// ========== ESTADO ==========
+let S={
+  step:0, fs:16,
+  tema:'', titulo:'', parrafos:0, int:'', pregunta:'', objetivoGeneral:'',
+  enfoques_sel:[], enfData:[],
+  delimitacion:{donde:'', cuando:'', poblacion:'', quien:'', otra:''},
+  delimPendiente:false,
+  tituloOpciones:null,
+  pi_chat:[], pregIdeas:[],
+  var_chat:[], varIdeas:[],
+  conoc_chat:[], conocResumen:'',
+  propIdeas:[],
+  propuestos:[], subtemas:[], seleccionados:[],
+  tipos_parr:{},
+  fuentes:[],
+  cotejo:[],
+  tipoTab:0,
+  argumentos_rec:[], metodologia_sel:null,
+  tituloEval:null,
+  estudiante:null,
+  escritura:null,
+  revision:null
+};
+let chatBuf=[];
+let spinTimer=null;
+let ideaDragging=null;
+let dragTipoId=null;
+let selectedTipoTag=null;
+
+// ========== AUXILIARES ==========
+function chgF(d){
+  const sz=[13,15,16,18,20]; let i=sz.indexOf(S.fs); if(i<0) i=2;
+  if(d===0) i=2; else if(d<0) i=Math.max(0,i-1); else i=Math.min(sz.length-1,i+1);
+  S.fs=sz[i]; document.documentElement.style.setProperty('--fs',S.fs+'px');
+  lsSet('escribia_fs',S.fs);
+}
+function lsSet(k,v){ try{ localStorage.setItem(k, typeof v==='string'?v:JSON.stringify(v)); }catch(e){} }
+function lsGet(k){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):null; }catch(e){ return null; } }
+function lsDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
+function saveState(){ lsSet('escribia_cientifico_v1',{S,chatBuf}); }
+function clearState(){ lsDel('escribia_cientifico_v1'); }
+
+// ╔══════════════════════════════════════════════════════════╗
+// ║  VERSIÓN VERCEL: la API key NO va aquí.                    ║
+// ║  Las llamadas se hacen a /api/messages (función serverless)║
+// ║  que guarda la key en una variable de entorno del servidor.║
+// ╚══════════════════════════════════════════════════════════╝
+
+// Limita el historial de chat enviado a la API para evitar que cada turno reenvíe TODA la conversación
+// (ahorro de tokens de entrada en chats largos, sin cambiar lo que ve el estudiante en pantalla).
+function lastMsgs(arr,n=8){ return (arr||[]).slice(-n); }
+async function api(sys,usr,maxT=1000,tools=null){
+  const body={sys,usr,maxT,tools};
+  const ac=new AbortController();
+  const timer=setTimeout(()=>ac.abort(),60000);
+  let r;
+  try{
+    r=await fetch('/api/messages',{method:'POST',headers:{
+      'Content-Type':'application/json'
+    },body:JSON.stringify(body),signal:ac.signal});
+  }catch(e){
+    if(e.name==='AbortError') throw new Error('La solicitud tardó demasiado y se canceló. Intenta de nuevo.');
+    throw e;
+  }finally{ clearTimeout(timer); }
+  const d=await r.json();
+  if(d.error) throw new Error(d.error.message);
+  const t=d.content && d.content.find(b=>b.type==='text');
+  if(t) return t.text;
+  throw new Error('Sin respuesta');
+}
+
+function startSpin(type){ const m=SPINMSGS[type]||SPINMSGS.default; let i=0; spinTimer=setInterval(()=>{ i=(i+1)%m.length; document.querySelectorAll('.spin-msg').forEach(el=>el.textContent=m[i]); },1800); }
+function stopSpin(){ clearInterval(spinTimer); spinTimer=null; }
+function spinH(type){ const m=(SPINMSGS[type]||SPINMSGS.default)[0]; return `<span class="spin-wrap"><span class="spin"></span><span class="spin-msg">${m}</span></span>`; }
+
+function renderProg(){
+  const bar=document.getElementById('progbar'); if(!bar) return;
+  let html='';
+  STEPS.forEach((label,i)=>{
+    const done=i<S.step, active=i===S.step;
+    const cls=done?'done':active?'active':'';
+    if(i>0) html+=`<div class="prog-sep${done?' done':''}"></div>`;
+    html+=`<div class="prog-step"><div class="prog-dot ${cls}" ${done?`onclick="goToStep(${i})"`:''}>${done?'✓':i+1}</div><div class="prog-label${active?' active':''}">${label}</div></div>`;
+  });
+  bar.innerHTML=html;
+}
+window.goToStep=function(i){
+  if(i>=S.step) return;
+  if(confirm('¿Volver al paso '+STEPS[i]+'? Los cambios posteriores se perderán.')){
+    S.step=i; renderProg(); resumeStep();
+  }
+};
+function setStep(n){
+  S.step=n; renderProg();
+  const pb=document.getElementById('pb');
+  if(pb) pb.textContent = n>=15?'Revisión final' : n>=14?'Escritura' : 'Preescritura';
+  saveState();
+}
+
+function ia(txt){ chatBuf.push({r:'ia', h:txt}); renderChat(); }
+function iaH(h){ chatBuf.push({r:'ia', h}); renderChat(); }
+function us(t){ chatBuf.push({r:'us', h:t}); renderChat(); }
+function renderChat(){
+  const el=document.getElementById('chat');
+  el.innerHTML=chatBuf.map(m=>m.r==='ia'?`<div class="msg msg-ia"><div class="sender">🦉 ESCRIBIA</div><div class="text">${m.h}</div></div>`:`<div class="msg msg-user"><div class="sender">Tú</div><div class="text">${m.h}</div></div>`).join('');
+  el.scrollTop=el.scrollHeight;
+}
+function ctrl(h){ document.getElementById('ctrl').innerHTML=h; bindEnter(); if(typeof ttH==='function') ttH(); }
+function bindEnter(){
+  document.querySelectorAll('#ctrl input[type=text]').forEach(inp=>{
+    if(inp.getAttribute('onkeydown')) return; // ya tiene su propio manejo de Enter (chats, etc.) — no lo dupliques
+    inp.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); const b=document.querySelector('#ctrl .pill.prim:not([disabled])'); if(b) b.click(); } });
+  });
+}
+function aliento(){ const a=ALIENTOS[Math.floor(Math.random()*ALIENTOS.length)]; iaH(`<div class="aliento">🦉 ${a}</div>`); }
+function apiErr(fn){ return `<div class="err-b" style="margin-top:8px">Error de conexión. <button class="pill xs prim" onclick="${fn}">Reintentar</button></div>`; }
+
+function resumeStep(){
+  const fns=[initP1, stepParr, stepInt, stepEnfoque, stepDelim, stepTitulo, stepConocChat, stepProp, ()=>drawNet(), showCoherencia, stepTipos, stepInvest, stepCotejo, ()=>generarInforme(), stepEscritura, stepRevision];
+  if(fns[S.step]) fns[S.step]();
+}
+
+// ========== INICIO ==========
+async function boot(){
+  const savedFs=lsGet('escribia_fs');
+  if(savedFs){ S.fs=savedFs; document.documentElement.style.setProperty('--fs',S.fs+'px'); }
+  clearState();
+  initP1();
+}
+window.restoreSession=function(){
+  const saved=lsGet('escribia_cientifico_v1');
+  if(!saved) return;
+  S={...S,...saved.S}; chatBuf=saved.chatBuf||[];
+  renderChat(); renderProg(); resumeStep();
+};
+window.freshStart=function(){
+  clearState();
+  S={step:0, fs:S.fs, tema:'', titulo:'', parrafos:0, int:'', pregunta:'', objetivoGeneral:'', enfoques_sel:[], enfData:[], delimitacion:{donde:'', cuando:'', poblacion:'', quien:'', otra:''}, delimPendiente:false, tituloOpciones:null, pi_chat:[], pregIdeas:[], var_chat:[], varIdeas:[], conoc_chat:[], conocResumen:'', propIdeas:[], propuestos:[], subtemas:[], seleccionados:[], tipos_parr:{}, fuentes:[], cotejo:[], tipoTab:0, argumentos_rec:[], metodologia_sel:null, tituloEval:null, estudiante:null, escritura:null, revision:null};
+  chatBuf=[]; initP1();
+};
+
+function initP1(){
+  setStep(0); chatBuf=[];
+  ia('Hola, soy ESCRIBIA. Estoy aquí para ayudarte a construir la estructura de tu artículo científico, paso a paso, siguiendo el formato IMRyD (Introducción, Metodología, Resultados y Discusión).');
+  ctrl(`<div class="row"><button class="pill prim" onclick="stepTema()">¡Sí, empecemos!</button></div>`);
+}
+
+// ========== TEMA ==========
+window.stepTema=function(){
+  us('¡Sí, empecemos!'); setStep(0);
+  ia('¿Ya tienes definido el tema de investigación de tu artículo?');
+  ctrl(`<div class="row"><button class="pill prim" onclick="temaYes()">Sí, tengo tema</button><button class="pill" onclick="temaNo()">Todavía no</button></div>`);
+  saveState();
+};
+window.temaNo=function(){
+  us('Todavía no');
+  ia('Sin problema. ¿En qué área, línea de investigación o asignatura se enmarca tu artículo?');
+  ctrl(`<input type="text" id="ai" placeholder="Ej: educación, salud, comunicación, ecología…"><div class="row" style="justify-content:flex-end;margin-top:10px"><button class="pill prim" onclick="setArea()">Continuar →</button></div>`);
+  saveState();
+};
+window.temaYes=function(){ us('Sí, tengo tema'); showTemaInput(); };
+window.setArea=function(){ const v=document.getElementById('ai')?.value.trim(); if(!v) return; S.area=v; us(v); showTemaInput(); };
+function showTemaInput(){
+  ia('Escribe tu tema de investigación específico.');
+  ctrl(`
+    <button class="explain-toggle" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='none'?'block':'none'">💡 ¿Qué es un tema de investigación específico?</button>
+    <div class="explain" style="display:none">Un tema de investigación específico no es una disciplina entera, sino un fenómeno, problema o relación entre variables concreta. Para acotarlo bien, piensa en elementos como el <b>lugar</b>, la <b>población</b> y el <b>período</b> que te interesan — no hace falta que los escribas por separado, intégralos directamente en la frase de tu tema. Ej: "uso de redes sociales y rendimiento académico en estudiantes de bachillerato de Cuenca entre 2020 y 2024".</div>
+    <div class="lbl" style="margin-top:8px">Tu tema:</div>
+    <input type="text" id="ti" placeholder="Escribe tu tema de investigación aquí…">
+    <div id="tema-suggest" style="margin-top:6px"></div>
+    <div class="row" style="justify-content:flex-end;margin-top:10px"><button class="pill prim" onclick="setTema()">Continuar →</button></div>`);
+  saveState();
+}
+window.setTema=async function(){
+  let v=document.getElementById('ti')?.value.trim(); if(!v) return;
+  const sug=document.getElementById('tema-suggest');
+  if(sug) sug.innerHTML=spinH('default');
+  try{
+    const sys=`Eres ESCRIBIA Científico. Verificas, usando búsqueda web real, si un tema de investigación científica es investigable (existe producción académica real y verificable sobre él, no es inventado ni absurdo). JSON puro sin markdown: {"existe":true|false,"motivo":"máx 22 palabras"}`;
+    const r=await api(sys, `¿Es "${v}" un tema sobre el que existe producción científica real y consultable? Compruébalo con la búsqueda web antes de responder. SOLO JSON.`, 500, [{"type":"web_search_20250305","name":"web_search","max_uses":1}]);
+    const j=JSON.parse(r.replace(/```json|```/g,'').trim());
+    if(j.existe===false){
+      if(sug) sug.innerHTML=`<div class="warn-b" style="font-size:13px">No encontré suficiente producción científica sobre este tema (${j.motivo||'parece poco documentado o no verificable'}). Te recomiendo elegir un tema investigable, sobre el que ya exista literatura académica. <button class="pill xs" style="margin-left:6px" onclick="confirmarTema('${v.replace(/'/g,"\\'")}')">Continuar de todas formas</button></div>`;
+      return;
+    }
+  }catch(e){ /* si la verificación falla, no bloqueamos al estudiante */ }
+  if(sug) sug.innerHTML='';
+  confirmarTema(v);
+};
+window.confirmarTema=function(v){ S.tema=v; us(v); stepParr(); };
+
+// ========== TIPO DE ESTUDIO ==========
+const ENF_DEFS={
+  Cuantitativo:{tit:'📊 Enfoque cuantitativo', desc:'Utiliza la recolección y el análisis de datos numéricos para responder preguntas de investigación y probar hipótesis previamente establecidas, confiando en la medición y en el análisis estadístico para establecer patrones de comportamiento y probar teorías. Sigue un proceso secuencial, deductivo y busca generalizar resultados a partir de muestras representativas mediante instrumentos validados (cuestionarios, escalas, tests).', cita:'Hernández-Sampieri y Mendoza (2018), Metodología de la investigación: las rutas cuantitativa, cualitativa y mixta · Creswell y Creswell (2023), Research Design (6.ª ed.)'},
+  Cualitativo:{tit:'🔍 Enfoque cualitativo', desc:'Busca comprender los fenómenos sociales y educativos desde la perspectiva de los propios participantes, en su ambiente natural y en relación con su contexto, mediante la recolección de datos sin medición numérica (entrevistas, observación, grupos focales, análisis de documentos). Es un proceso inductivo y flexible que privilegia la profundidad de los significados, las experiencias y los puntos de vista de los actores por sobre la generalización estadística.', cita:'Hernández-Sampieri y Mendoza (2018), Metodología de la investigación: las rutas cuantitativa, cualitativa y mixta · Creswell y Poth (2018), Qualitative Inquiry and Research Design (4.ª ed.)'},
+  Mixto:{tit:'🔀 Enfoque mixto', desc:'Integra de manera sistemática los métodos cuantitativo y cualitativo en un mismo estudio, con el propósito de obtener una comprensión más completa del fenómeno: los datos numéricos aportan amplitud y los datos cualitativos aportan profundidad y contexto. Implica recolectar, analizar y triangular ambos tipos de datos (de forma simultánea o secuencial) y suele usarse cuando una sola aproximación resulta insuficiente para responder la pregunta de investigación.', cita:'Creswell y Plano Clark (2018), Designing and Conducting Mixed Methods Research (3.ª ed.) · Hernández-Sampieri y Mendoza (2018), Metodología de la investigación: las rutas cuantitativa, cualitativa y mixta'}
+};
+window.ttEnf=function(e,key){
+  const d=ENF_DEFS[key]; if(!d) return;
+  const tt=document.getElementById('tt');
+  tt.innerHTML=`<div style="font-weight:700;margin-bottom:4px">${d.tit}</div><div style="opacity:.92;margin-bottom:5px;font-size:12px">${d.desc}</div><div style="font-size:11px;opacity:.72;font-style:italic;border-top:1px solid rgba(255,255,255,.2);padding-top:4px">${d.cita}</div>`;
+  tt.style.display='block'; tt.style.left=Math.min(e.clientX+16,window.innerWidth-280)+'px'; tt.style.top=(e.clientY-10)+'px';
+};
+function stepParr(){
+  setStep(1);
+  ia('¿Qué tipo de estudio vas a desarrollar para tu artículo científico? Pasa el cursor (o toca el ícono ℹ️) sobre cada opción para ver su definición y, cuando tengas claro cuál se ajusta a tu pregunta de investigación, elige una.');
+  ctrl(`<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+    <button class="pill prim" style="padding:14px;text-align:left;position:relative" onclick="setTipoEstudio('Cuantitativo')"><div style="font-size:22px">📊</div><div>Cuantitativo</div><div class="explain" style="margin-top:6px;padding:8px;font-size:12px">Mide variables y analiza datos numéricos.</div><span class="pill xs" style="margin-top:6px;display:inline-block" onmouseenter="ttEnf(event,'Cuantitativo')" onmouseleave="ttH()" onclick="event.stopPropagation();ttEnf(event,'Cuantitativo')">ℹ️ Ver definición</span></button>
+    <button class="pill prim" style="padding:14px;text-align:left;position:relative" onclick="setTipoEstudio('Cualitativo')"><div style="font-size:22px">🔍</div><div>Cualitativo</div><div class="explain" style="margin-top:6px;padding:8px;font-size:12px">Explora significados, percepciones o experiencias.</div><span class="pill xs" style="margin-top:6px;display:inline-block" onmouseenter="ttEnf(event,'Cualitativo')" onmouseleave="ttH()" onclick="event.stopPropagation();ttEnf(event,'Cualitativo')">ℹ️ Ver definición</span></button>
+    <button class="pill prim" style="padding:14px;text-align:left;position:relative" onclick="setTipoEstudio('Mixto')"><div style="font-size:22px">🔀</div><div>Mixto</div><div class="explain" style="margin-top:6px;padding:8px;font-size:12px">Combina datos cuantitativos y cualitativos.</div><span class="pill xs" style="margin-top:6px;display:inline-block" onmouseenter="ttEnf(event,'Mixto')" onmouseleave="ttH()" onclick="event.stopPropagation();ttEnf(event,'Mixto')">ℹ️ Ver definición</span></button>
+  </div>
+  <div class="hint" style="margin-top:14px;line-height:1.6">
+    <div style="font-weight:600;margin-bottom:6px">🛠️ ¿Qué puedes hacer con cada enfoque?</div>
+    <div style="margin-bottom:6px"><b>📊 Cuantitativo:</b> aplicar encuestas o cuestionarios validados, hacer pruebas o experimentos, medir variables y comparar grupos, calcular correlaciones y usar estadística para probar relaciones entre variables.</div>
+    <div style="margin-bottom:6px"><b>🔍 Cualitativo:</b> realizar entrevistas a profundidad, grupos focales, observación participante, estudios de caso o análisis de documentos/discursos, para comprender percepciones, experiencias o significados.</div>
+    <div><b>🔀 Mixto:</b> combinar instrumentos (p. ej. una encuesta + entrevistas), recolectar datos numéricos y datos cualitativos sobre el mismo fenómeno y triangular ambos para una comprensión más completa.</div>
+  </div>`);
+  saveState();
+}
+window.setTipoEstudio=function(t){
+  S.int=t; us(t);
+  ia('¿Cuántos apartados o líneas tendrá aproximadamente el marco teórico/antecedentes de tu artículo?');
+  let opts=''; for(let i=2;i<=10;i++) opts+=`<button class="pill" style="min-width:56px" onclick="setParr(${i})">${i}</button>`;
+  ctrl(`<div class="row" style="gap:10px;flex-wrap:wrap">${opts}</div>`);
+  saveState();
+};
+window.setParr=function(n){ S.parrafos=n; us(n+' apartados de marco teórico'); stepInt(); saveState(); };
+
+// ========== PREGUNTA DE INVESTIGACIÓN ==========
+function stepInt(){
+  setStep(2);
+  ia('Ahora definamos la pregunta de investigación de tu artículo. ¿Qué quieres averiguar con tu estudio? Revisa las ideas que te propongo a partir de tu tema, o pídele ayuda a ESCRIBIA para construirla o mejorarla.');
+  S.pi_chat = S.pi_chat || [];
+  if(!S.pregunta && !S.objetivoGeneral && (!S.pregIdeas || !S.pregIdeas.length)){
+    fetchPregIdeas();
+  } else {
+    renderPIPanel();
+  }
+  saveState();
+}
+async function fetchPregIdeas(){
+  iaH(spinH('default')); startSpin('default'); ctrl('');
+  try{
+    const sys=`Eres ESCRIBIA Científico. A partir de un tema de investigación y un tipo de estudio, generas 3 ideas posibles de pregunta de investigación con su objetivo general correspondiente, claras, breves y concretas, coherentes entre sí. JSON puro sin markdown: {"ideas":[{"pregunta":"...","objetivo":"..."}]}`;
+    const ur=`Tema: "${S.tema}". Tipo de estudio: ${S.int}. Genera 3 ideas distintas de pregunta de investigación + objetivo general para este tema. SOLO JSON.`;
+    const txt=await api(sys, ur, 500);
+    S.pregIdeas=JSON.parse(txt.replace(/```json|```/g,'').trim()).ideas||[];
+  }catch(e){ S.pregIdeas=[]; }
+  stopSpin();
+  if(S.pregIdeas.length) ia('Aquí tienes algunas ideas de pregunta y objetivo a partir de tu tema. Toca una para usarla como base, o escribe la tuya propia.');
+  renderPIPanel(); saveState();
+}
+window.usarPregIdea=function(i){
+  const it=(S.pregIdeas||[])[i]; if(!it) return;
+  const pi=document.getElementById('preg'), oi=document.getElementById('obj');
+  if(pi) pi.value=it.pregunta||''; if(oi) oi.value=it.objetivo||'';
+};
+function renderPIPanel(){
+  const msgs=S.pi_chat.map(m=>m.r==='us'?`<div class="cm-us"><div class="cs">Tú</div><div class="ct">${m.t}</div></div>`:`<div class="cm-ia"><div class="cs">🦉 ESCRIBIA</div><div class="ct">${m.t}</div></div>`).join('');
+  const ideasHtml=(S.pregIdeas||[]).length?`<div class="hint" style="margin-bottom:10px">
+      <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:4px"><div class="lbl" style="font-size:12px;margin:0">💡 IDEAS A PARTIR DE TU TEMA — toca una para usarla como base</div><button class="pill xs" onclick="fetchPregIdeas()">🔄 Más ideas</button></div>
+      ${S.pregIdeas.map((it,i)=>`<div class="list-item" onclick="usarPregIdea(${i})"><div><div class="li-label">${it.pregunta}</div><div class="li-desc">Objetivo: ${it.objetivo}</div></div></div>`).join('')}
+    </div>`:'';
+  ctrl(`<div class="explain">Una buena pregunta de investigación es clara, específica y resoluble con un diseño ${S.int?.toLowerCase()}. Ejemplo: "¿Cuál es la relación entre el uso de redes sociales y el rendimiento académico en estudiantes de bachillerato de Cuenca en 2025?"</div>
+    ${ideasHtml}
+    <div class="lbl">Pregunta de investigación</div>
+    <input type="text" id="preg" placeholder="¿Cuál es / Cómo influye / Qué relación existe...?" value="${S.pregunta||''}">
+    <div class="lbl" style="margin-top:10px">Objetivo general</div>
+    <input type="text" id="obj" placeholder="Analizar / Determinar / Describir / Establecer..." value="${S.objetivoGeneral||''}">
+    <div class="row" style="justify-content:flex-end;margin-top:6px"><button class="pill sm" onclick="revisarObjetivo()">🔍 Revisar objetivo</button></div>
+    <div id="obj-feedback" style="margin-top:6px"></div>
+    <div class="row" style="justify-content:flex-end;margin-top:10px"><button class="pill prim" onclick="setIntCientifico()">Continuar →</button></div>
+    <div style="margin-top:18px;border-top:1px solid var(--bd2);padding-top:12px">
+      <div class="lbl">💬 ¿Dudas? Pregunta y desarróllala junto a ESCRIBIA</div>
+      ${msgs?`<div class="conoc-wrap" id="picc">${msgs}</div>`:''}
+      <div style="display:flex;gap:9px;margin-top:8px"><input type="text" id="pi-in" placeholder="Ej: ¿cómo planteo la pregunta para un estudio ${S.int?.toLowerCase()||''}?" onkeydown="if(event.key==='Enter')sendPI()"><button class="pill sm prim" onclick="sendPI()">Preguntar</button></div>
+    </div>`);
+  const cc=document.getElementById('picc'); if(cc) cc.scrollTop=cc.scrollHeight;
+}
+window.sendPI=async function(){
+  const inp=document.getElementById('pi-in'); if(!inp) return;
+  const q=inp.value.trim(); if(!q) return; inp.value='';
+  S.pregunta=document.getElementById('preg')?.value.trim()||S.pregunta;
+  S.objetivoGeneral=document.getElementById('obj')?.value.trim()||S.objetivoGeneral;
+  S.pi_chat.push({r:'us',t:q}); renderPIPanel();
+  const hist=lastMsgs(S.pi_chat,8).map(m=>`${m.r==='us'?'Estudiante':'ESCRIBIA'}: ${m.t}`).join('\n');
+  try{
+    const sys=`Eres ESCRIBIA Científico, un tutor que ayuda a formular y mejorar preguntas de investigación y objetivos generales para artículos científicos con estructura IMRaD. Responde en prosa simple, sin listas ni negritas, de forma breve, directa y concreta (máximo 60 palabras). Si el estudiante pide una redacción o ejemplo, propón directamente una pregunta y/o un objetivo concretos, coherentes con un estudio de tipo ${S.int}.`;
+    const r=await api(sys, `Tema del artículo: "${S.tema}". Tipo de estudio: ${S.int}. Pregunta actual: "${S.pregunta||'(sin definir)'}". Objetivo actual: "${S.objetivoGeneral||'(sin definir)'}". Historial:\n${hist}\nPregunta del estudiante: "${q}".`, 300);
+    S.pi_chat.push({r:'ia', t:r.trim()});
+  }catch(e){ S.pi_chat.push({r:'ia', t:'Error de conexión. Intenta de nuevo.'}); }
+  renderPIPanel(); saveState();
+};
+window.revisarObjetivo=async function(){
+  const o=document.getElementById('obj')?.value.trim();
+  if(!o){ alert('Escribe primero un objetivo general.'); return; }
+  const fb=document.getElementById('obj-feedback'); if(fb) fb.innerHTML=spinH('titulo'); startSpin('titulo');
+  try{
+    const sys=`Eres ESCRIBIA Científico. Revisas objetivos generales de artículos científicos según estos criterios: 1) Inicia con un verbo en infinitivo (analizar, determinar, describir, establecer, evaluar, comparar, identificar...) coherente con un estudio ${S.int}. 2) Es claro, específico y observable/medible. 3) Está alineado con la pregunta de investigación. 4) Refleja la población y el contexto delimitados, si corresponde. Corrige también ortografía y redacción. JSON puro sin markdown: {"corregido":"objetivo ajustado (o igual si ya cumple todo)","obs":"qué se ajustó y por qué, máx 35 palabras, o null si ya cumplía todo","ok":true|false}`;
+    const r=await api(sys, `Objetivo general: "${o}". Pregunta de investigación: "${S.pregunta||'(sin definir)'}". Tipo de estudio: ${S.int}. Tema: "${S.tema}". SOLO JSON.`, 400);
+    const j=JSON.parse(r.replace(/```json|```/g,'').trim());
+    stopSpin();
+    const inp=document.getElementById('obj'); if(inp && j.corregido) inp.value=j.corregido;
+    S.objetivoGeneral=j.corregido||o;
+    if(!j.ok&&j.obs){ if(fb) fb.innerHTML=`<div class="warn-b" style="font-size:13px">Ajuste: ${j.obs}</div><div class="ok-b" style="margin-top:6px">Objetivo corregido: "${S.objetivoGeneral}"</div>`; }
+    else { if(fb) fb.innerHTML=`<div class="ok-b">Tu objetivo está bien planteado: "${S.objetivoGeneral}"</div>`; }
+  }catch(e){ stopSpin(); if(fb) fb.innerHTML=apiErr('revisarObjetivo()'); }
+  saveState();
+};
+window.setIntCientifico=function(){
+  const p=document.getElementById('preg')?.value.trim();
+  const o=document.getElementById('obj')?.value.trim();
+  if(!p||!o){ alert('Completa la pregunta de investigación y el objetivo general.'); return; }
+  S.pregunta=p; S.objetivoGeneral=o;
+  us(`Pregunta: ${p} | Objetivo: ${o}`);
+  stepEnfoque(); saveState();
+};
+
+// ========== ENFOQUES ==========
+async function stepEnfoque(){
+  setStep(3);
+  iaH(spinH('enfoques')); startSpin('enfoques'); ctrl('');
+  try{
+    const sys=`Eres ESCRIBIA Científico. Generas 8 posibles líneas teóricas o enfoques disciplinares para abordar un tema de investigación. JSON puro sin markdown: {"enfoques":[{"id":"1","ico":"emoji","tit":"2-3 palabras","desc":"una oración específica a este tema concreto"}]}`;
+    const txt=await api(sys, `Tema de investigación: "${S.tema}". Tipo de estudio: ${S.int}. Pregunta de investigación: "${S.pregunta}". Genera 8 líneas teóricas/enfoques pertinentes y específicos para el marco teórico de este artículo. SOLO JSON.`, 800);
+    S.enfData=JSON.parse(txt.replace(/```json|```/g,'').trim()).enfoques;
+  }catch(e){
+    S.enfData=[{id:'1',ico:'🏫',tit:'Pedagógico',desc:`Analiza "${S.tema}" desde los procesos de enseñanza y aprendizaje.`},{id:'2',ico:'🌿',tit:'Ambiental',desc:`Examina el impacto de "${S.tema}" en el entorno.`},{id:'3',ico:'👥',tit:'Social',desc:`Estudia cómo "${S.tema}" afecta las relaciones humanas.`},{id:'4',ico:'⚖️',tit:'Legal',desc:`Revisa las normativas sobre "${S.tema}".`},{id:'5',ico:'💻',tit:'Tecnológico',desc:`Explora el rol de la innovación digital.`},{id:'6',ico:'📊',tit:'Económico',desc:`Analiza el impacto económico.`},{id:'7',ico:'🏥',tit:'Salud',desc:`Implicaciones de bienestar.`},{id:'8',ico:'🎭',tit:'Cultural',desc:`Manifestaciones culturales.`}];
+    iaH(apiErr('stepEnfoque()'));
+  }
+  stopSpin();
+  ia('Elige entre uno y tres enfoques o líneas teóricas. Definirán el marco teórico de tu artículo.');
+  renderEnfoques(); saveState();
+}
+function renderEnfoques(){
+  const sel=S.enfoques_sel||[];
+  const extra=sel.length>=3?`<div class="warn-b" style="font-size:13px;margin-bottom:8px">Ya tienes 3 enfoques. Toca uno de los seleccionados para reemplazarlo.</div>`:'';
+  ctrl(`${extra}<div class="enf-grid">${S.enfData.map(e=>`<div class="enf-card${sel.includes(e.id)?' sel':''}" onclick="toggleEnf('${e.id}')"><span class="echeck">✓</span><div class="etit">${e.ico} ${e.tit}</div><div class="edesc">${e.desc}</div></div>`).join('')}</div>
+    <div style="font-size:13px;color:var(--tx3);margin-bottom:10px">Seleccionados: ${sel.length}/3</div>
+    <div class="row" style="justify-content:flex-end"><button class="pill prim" onclick="confirEnf()" ${sel.length===0?'disabled':''}>Confirmar →</button></div>`);
+}
+window.toggleEnf=function(id){
+  const i=S.enfoques_sel.indexOf(id);
+  if(i>=0) S.enfoques_sel.splice(i,1);
+  else if(S.enfoques_sel.length<3) S.enfoques_sel.push(id);
+  renderEnfoques(); saveState();
+};
+window.confirEnf=function(){
+  const n=S.enfoques_sel.map(id=>S.enfData.find(e=>e.id===id)?.tit||id).join(', ');
+  us('Enfoques: '+n); stepDelim(); saveState();
+};
+
+// ========== DELIMITACIÓN ==========
+const DELIM_DEFS={
+  donde:{tit:'📍 Lugar/Contexto', desc:'El espacio geográfico o institucional donde se realizará el estudio (ciudad, institución, comunidad, etc.). Ayuda a precisar a qué realidad se aplican tus resultados.'},
+  cuando:{tit:'🕐 Período', desc:'El tiempo o lapso que abarcará tu investigación (un año, un ciclo lectivo, un rango de fechas). Indica cuándo se recolectarán o analizarán los datos.'},
+  poblacion:{tit:'👤 Población y muestra', desc:'Quiénes participarán en el estudio (ej: estudiantes, docentes) y cuántos/cómo se seleccionarán (toda la población o una muestra representativa).'},
+  quien:{tit:'🔬 Variables/unidad de análisis', desc:'En un estudio cuantitativo: las variables que medirás y relacionarás (independiente y dependiente). En uno cualitativo: la unidad de análisis o categorías centrales que explorarás. En uno mixto, ambas.'},
+  otra:{tit:'➕ Otra dimensión', desc:'Cualquier otro criterio que acote tu estudio: un enfoque transversal (ej: perspectiva de género, nivel socioeconómico, modalidad de estudio) que quieras tener en cuenta.'}
+};
+window.ttDelim=function(e,key){
+  const d=DELIM_DEFS[key]; if(!d) return;
+  const tt=document.getElementById('tt');
+  tt.innerHTML=`<div style="font-weight:700;margin-bottom:4px">${d.tit}</div><div style="opacity:.92;font-size:12px">${d.desc}</div>`;
+  tt.style.display='block'; tt.style.left=Math.min(e.clientX+16,window.innerWidth-280)+'px'; tt.style.top=(e.clientY-10)+'px';
+};
+function stepDelim(){
+  setStep(4);
+  const enf=S.enfoques_sel.map(id=>S.enfData.find(e=>e.id===id)?.tit||id).join(', ');
+  ia(`Ahora, junto con tu tema, delimita tu estudio sobre "${S.tema}" desde ${enf}. Completa los campos que apliquen. Pasa el cursor sobre cada etiqueta para ver qué significa.`);
+  renderDelimPanel(); saveState();
+}
+function captureDelimInputs(){
+  const dtema=document.getElementById('dtema'); if(dtema && dtema.value.trim()) S.tema=dtema.value.trim();
+  const g=id=>{ const el=document.getElementById(id); return el?el.value:undefined; };
+  S.delimitacion={
+    donde: g('dd') ?? S.delimitacion.donde,
+    cuando: g('dt') ?? S.delimitacion.cuando,
+    poblacion: g('dp') ?? S.delimitacion.poblacion,
+    quien: g('dq') ?? S.delimitacion.quien,
+    otra: g('do') ?? S.delimitacion.otra
+  };
+}
+function renderDelimPanel(){
+  const d=S.delimitacion;
+  const msgs=(S.var_chat||[]).map(m=>m.r==='us'?`<div class="cm-us"><div class="cs">Tú</div><div class="ct">${m.t}</div></div>`:`<div class="cm-ia"><div class="cs">🦉 ESCRIBIA</div><div class="ct">${m.t}</div></div>`).join('');
+  ctrl(`<div class="hint">Delimitar es acotar el alcance real de tu investigación. Cuanto más preciso, mejor. Aquí también puedes ajustar tu tema si lo necesitas.</div>
+    <div style="margin-bottom:12px"><div class="lbl">📌 Tema</div><input type="text" id="dtema" value="${(S.tema||'').replace(/"/g,'&quot;')}"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
+      <div><div class="lbl" onmouseenter="ttDelim(event,'donde')" onmouseleave="ttH()" style="cursor:help">📍 Lugar/Contexto</div><input type="text" id="dd" placeholder="Ej: Guayaquil" value="${d.donde||''}"></div>
+      <div><div class="lbl" onmouseenter="ttDelim(event,'cuando')" onmouseleave="ttH()" style="cursor:help">🕐 Período</div><input type="text" id="dt" placeholder="Ej: 2023-2025" value="${d.cuando||''}"></div>
+      <div><div class="lbl" onmouseenter="ttDelim(event,'poblacion')" onmouseleave="ttH()" style="cursor:help">👤 Población y muestra</div><input type="text" id="dp" placeholder="Ej: 80 estudiantes de bachillerato" value="${d.poblacion||''}"></div>
+      <div><div class="lbl" onmouseenter="ttDelim(event,'quien')" onmouseleave="ttH()" style="cursor:help">🔬 Variables/unidad de análisis</div><input type="text" id="dq" placeholder="Ej: uso de redes sociales y rendimiento académico" value="${d.quien||''}"></div>
+    </div>
+    <div class="explain" style="margin-bottom:8px"><b>¿Qué son las variables o la unidad de análisis?</b> En un estudio <b>cuantitativo</b> son las variables que vas a medir y relacionar (ej: variable independiente "uso de redes sociales", variable dependiente "rendimiento académico"). En un estudio <b>cualitativo</b> es la unidad de análisis o las categorías centrales que vas a explorar (ej: "percepciones del profesorado sobre..."). En un estudio <b>mixto</b> puedes combinar ambas.</div>
+    <div class="hint" style="margin-bottom:12px">
+      <div class="lbl" style="font-size:12px;margin-bottom:4px">💬 Trabajemos juntos tus variables/unidad de análisis</div>
+      ${msgs?`<div class="conoc-wrap" id="varcc">${msgs}</div>`:'<div style="font-style:italic;font-size:13px;margin-bottom:6px">Cuéntale a ESCRIBIA qué quieres medir, comparar o explorar y constrúyanlo juntos — ESCRIBIA no te dará la respuesta hecha, sino que pensará contigo.</div>'}
+      <div style="display:flex;gap:9px;margin-top:8px"><input type="text" id="var-in" placeholder="Ej: quiero ver si el uso del celular afecta las notas..." onkeydown="if(event.key==='Enter')sendVarChat()"><button class="pill sm prim" onclick="sendVarChat()">Enviar</button></div>
+      <div class="row" style="justify-content:flex-end;margin-top:6px"><button class="pill xs prim" onclick="resumirVarChat()">📋 Resumir y completar el campo</button></div>
+      <div id="var-resumen" style="margin-top:6px"></div>
+    </div>
+    <div><div class="lbl" onmouseenter="ttDelim(event,'otra')" onmouseleave="ttH()" style="cursor:help">➕ Otra dimensión</div><input type="text" id="do" placeholder="Ej: perspectiva de género" value="${d.otra||''}"></div>
+    <div class="row" style="justify-content:flex-end;margin-top:10px"><button class="pill prim" onclick="saveDelim()">Continuar →</button></div>`);
+  const cc=document.getElementById('varcc'); if(cc) cc.scrollTop=cc.scrollHeight;
+}
+window.sendVarChat=async function(){
+  const inp=document.getElementById('var-in'); if(!inp) return;
+  const q=inp.value.trim(); if(!q) return; inp.value='';
+  captureDelimInputs();
+  S.var_chat=S.var_chat||[]; S.var_chat.push({r:'us',t:q}); renderDelimPanel();
+  const hist=lastMsgs(S.var_chat,8).map(m=>`${m.r==='us'?'Estudiante':'ESCRIBIA'}: ${m.t}`).join('\n');
+  try{
+    const sys=`Eres ESCRIBIA Científico. Trabajas JUNTO al estudiante para identificar las variables (estudio cuantitativo) o la unidad de análisis/categorías centrales (estudio cualitativo o mixto) de su artículo. NO entregues de inmediato una lista de variables hecha: haz preguntas breves, ayúdalo a pensar a partir de su tema, pregunta de investigación y objetivo, y propón opciones solo como parte de la conversación, para que él decida. Prosa simple, sin negritas ni listas, máximo 70 palabras.`;
+    const r=await api(sys, `Tema: "${S.tema}". Pregunta de investigación: "${S.pregunta||'(sin definir)'}". Objetivo general: "${S.objetivoGeneral||'(sin definir)'}". Tipo de estudio: ${S.int}. Historial:\n${hist}\nÚltimo mensaje del estudiante: "${q}".`, 300);
+    S.var_chat.push({r:'ia', t:r.trim()});
+  }catch(e){ S.var_chat.push({r:'ia', t:'Error de conexión. Intenta de nuevo.'}); }
+  renderDelimPanel(); saveState();
+};
+window.resumirVarChat=async function(){
+  if(!(S.var_chat||[]).some(m=>m.r==='us')){ alert('Primero conversa con ESCRIBIA sobre tus variables o unidad de análisis.'); return; }
+  captureDelimInputs();
+  const fb=document.getElementById('var-resumen'); if(fb) fb.innerHTML=spinH('default'); startSpin('default');
+  const hist=S.var_chat.map(m=>`${m.r==='us'?'Estudiante':'ESCRIBIA'}: ${m.t}`).join('\n');
+  try{
+    const sys=`Eres ESCRIBIA Científico. A partir de la conversación entre tú y el estudiante sobre las variables/unidad de análisis de su artículo, genera: (1) una redacción breve (máx 3 variables/categorías, las necesarias) lista para copiar al campo "Variables/unidad de análisis"; (2) entre 2 y 4 ideas cortas (3-6 palabras) de posibles apartados del marco teórico relacionados, basadas en lo conversado. JSON puro sin markdown: {"variables":"...", "ideas":["...","..."]}`;
+    const ur=`Tema: "${S.tema}". Tipo de estudio: ${S.int}. Pregunta de investigación: "${S.pregunta||'(sin definir)'}". Conversación:\n${hist}\nSOLO JSON.`;
+    const txt=await api(sys, ur, 400);
+    const j=JSON.parse(txt.replace(/```json|```/g,'').trim());
+    const dq=document.getElementById('dq'); if(dq && j.variables) dq.value=j.variables;
+    S.delimitacion.quien=j.variables||S.delimitacion.quien;
+    S.varIdeas=[...new Set([...(S.varIdeas||[]), ...(j.ideas||[])])];
+    stopSpin();
+    if(fb) fb.innerHTML=`<div class="ok-b">Completé el campo de variables/unidad de análisis${(j.ideas||[]).length?` y agregué ${(j.ideas||[]).length} idea(s) a las sugerencias para proponer tu marco teórico más adelante`:''}.</div>`;
+  }catch(e){ stopSpin(); if(fb) fb.innerHTML=apiErr('resumirVarChat()'); }
+  saveState();
+};
+window.saveDelim=function(){
+  captureDelimInputs();
+  const d=S.delimitacion;
+  if(!Object.values(d).some(v=>(v||'').trim())){ alert('Completa al menos un campo de delimitación.'); return; }
+  S.delimitacion={donde:(d.donde||'').trim(), cuando:(d.cuando||'').trim(), poblacion:(d.poblacion||'').trim(), quien:(d.quien||'').trim(), otra:(d.otra||'').trim()};
+  S.delimPendiente=false;
+  us('Delimitación: '+Object.values(S.delimitacion).filter(Boolean).join(' | '));
+  stepTitulo(); saveState();
+};
+
+// ========== TÍTULO ==========
+let tituloDragging=null;
+function stepTitulo(){
+  setStep(5);
+  ia('Generando sugerencias y elementos para armar tu título…');
+  iaH(spinH('titulo')); startSpin('titulo'); ctrl('');
+  fetchTituloOpciones();
+  saveState();
+}
+async function fetchTituloOpciones(){
+  const enf=S.enfoques_sel.map(id=>S.enfData.find(e=>e.id===id)?.tit||id).join(', ');
+  const d=S.delimitacion||{};
+  try{
+    const sys=`Eres ESCRIBIA Científico. A partir de los datos de un proyecto de artículo científico generas: (1) 3 sugerencias completas de título (claras, específicas, sin frases de relleno como "estudio sobre" o "análisis de", que incluyan variables/fenómeno, población y contexto/tiempo cuando estén disponibles); (2) componentes sueltos y cortos del título (variable o fenómeno central, población, lugar/contexto, tiempo) listos para que el estudiante los arrastre y combine. JSON puro sin markdown: {"sugerencias":["título 1","título 2","título 3"],"componentes":[{"tipo":"variable","texto":"..."},{"tipo":"poblacion","texto":"..."},{"tipo":"lugar","texto":"..."},{"tipo":"tiempo","texto":"..."}]}`;
+    const ur=`Tema: "${S.tema}". Pregunta de investigación: "${S.pregunta}". Objetivo general: "${S.objetivoGeneral}". Tipo de estudio: ${S.int}. Enfoques: ${enf}. Delimitación — lugar: "${d.donde||''}", período: "${d.cuando||''}", población/muestra: "${d.poblacion||''}", variables/unidad de análisis: "${d.quien||''}", otra dimensión: "${d.otra||''}". SOLO JSON.`;
+    const txt=await api(sys, ur, 700);
+    S.tituloOpciones=JSON.parse(txt.replace(/```json|```/g,'').trim());
+  }catch(e){
+    S.tituloOpciones={sugerencias:[], componentes:[
+      d.quien?{tipo:'variable',texto:d.quien}:null,
+      d.poblacion?{tipo:'poblacion',texto:d.poblacion}:null,
+      d.donde?{tipo:'lugar',texto:d.donde}:null,
+      d.cuando?{tipo:'tiempo',texto:d.cuando}:null
+    ].filter(Boolean)};
+    iaH(apiErr('fetchTituloOpciones()'));
+  }
+  stopSpin();
+  ia('Arma tu título: arrastra los elementos sugeridos al campo, toca una propuesta completa de ESCRIBIA para usarla como base, o escribe el título tú mismo. Cuando esté listo, revísalo.');
+  renderTituloPanel(); saveState();
+}
+function renderTituloPanel(){
+  const enf=S.enfoques_sel.map(id=>S.enfData.find(e=>e.id===id)?.tit||id).join(', ');
+  const d=S.delimitacion||{};
+  const datos=[
+    S.tema?`<b>Tema:</b> ${S.tema}`:'',
+    S.pregunta?`<b>Pregunta de investigación:</b> ${S.pregunta}`:'',
+    enf?`<b>Enfoques:</b> ${enf}`:'',
+    Object.values(d).some(Boolean)?`<b>Delimitación:</b> ${[d.donde,d.cuando,d.poblacion,d.quien,d.otra].filter(Boolean).join(' · ')}`:''
+  ].filter(Boolean).join('<br>');
+  const opts=S.tituloOpciones||{sugerencias:[],componentes:[]};
+  const ICOS={variable:'🔬',poblacion:'👤',lugar:'📍',tiempo:'🕐'};
+  const chips=(opts.componentes||[]).map(c=>`<div class="idea-chip" draggable="true" ondragstart="tituloDS(event,'${(c.texto||'').replace(/'/g,"\\'")}')" ondragend="tituloDragging=null" onclick="chipToInput('${(c.texto||'').replace(/'/g,"\\'")}','tit')">${ICOS[c.tipo]||'🏷️'} ${c.texto}</div>`).join('');
+  const sugs=(opts.sugerencias||[]).map(s=>`<div class="list-item" onclick="usarSugerenciaTitulo('${s.replace(/'/g,"\\'")}')"><div><div class="li-label">${s}</div></div></div>`).join('');
+  ctrl(`${datos?`<div class="hint"><div class="lbl" style="margin-bottom:4px">📌 Datos que has reunido hasta ahora</div>${datos}</div>`:''}
+    <div class="explain">Un buen título incluye las variables o el fenómeno central, la población y el contexto/lugar; usa palabras precisas y evita frases de relleno como "estudio sobre" o "análisis de"; evita abreviaturas y jerga. Ejemplo: "Uso de redes sociales y rendimiento académico en estudiantes de bachillerato de Cuenca, 2025".</div>
+    ${chips?`<div style="background:var(--gl);border-radius:var(--rad2);padding:10px;margin-bottom:10px"><div class="lbl" style="font-size:12px">🧩 ELEMENTOS PARA TU TÍTULO — en computador arrástralos al campo; en celular tócalos para añadirlos</div><div class="chips">${chips}</div></div>`:''}
+    ${sugs?`<div class="lbl" style="font-size:12px;margin-bottom:6px">✨ Propuestas de ESCRIBIA — toca para usarlas como base</div><div style="margin-bottom:10px">${sugs}</div>`:''}
+    <input type="text" id="tit" placeholder="Tu título científico..." value="${S.titulo||''}" ondragover="event.preventDefault();this.style.borderColor='var(--g)'" ondragleave="this.style.borderColor='var(--bd2)'" ondrop="dropTitulo(event)">
+    <div id="tit-feedback" style="margin-top:8px"></div>
+    <div class="row" style="justify-content:flex-end;margin-top:10px"><button class="pill prim" onclick="confirTit()">Revisar y confirmar →</button></div>`);
+}
+window.chipToInput=function(texto,inpId){
+  const inp=document.getElementById(inpId); if(!inp) return;
+  inp.value=(inp.value.trim()?inp.value.trim()+' ':'')+texto;
+};
+window.chipToTextarea=function(texto,taId){
+  const ta=document.getElementById(taId); if(!ta) return;
+  ta.value+=(ta.value?'\n':'')+texto;
+  const ev=new Event('input'); ta.dispatchEvent(ev);
+};
+window.tituloDS=function(e,texto){ tituloDragging=texto; };
+window.dropTitulo=function(e){
+  e.preventDefault();
+  const inp=document.getElementById('tit');
+  if(inp){ inp.style.borderColor='var(--bd2)'; if(tituloDragging) inp.value=(inp.value.trim()?inp.value.trim()+' ':'')+tituloDragging; }
+  tituloDragging=null;
+};
+window.usarSugerenciaTitulo=function(s){
+  const inp=document.getElementById('tit'); if(inp) inp.value=s;
+};
+window.confirTit=async function(){
+  const v=document.getElementById('tit')?.value.trim(); if(!v){ alert('Escribe un título.'); return; }
+  const fb=document.getElementById('tit-feedback'); if(fb) fb.innerHTML=spinH('titulo'); startSpin('titulo');
+  try{
+    const r=await api(`Eres ESCRIBIA Científico. Revisas títulos de artículos científicos según estos 4 criterios:
+1) Indica con claridad las variables, el fenómeno o la relación que se investiga: el lector debe comprender de qué trata el estudio al leerlo.
+2) Usa palabras precisas y específicas (evita términos vagos, abreviaturas o jerga no estandarizada).
+3) Emplea solo las palabras necesarias, sin información repetitiva o innecesaria (ej. evita "estudio sobre", "análisis de", si no aportan).
+4) Refleja fielmente el contenido que realmente se va a investigar (tema + pregunta + delimitación: población, lugar, tiempo).
+Corrige también ortografía, tildes y concordancia. JSON puro sin markdown: {"corregido":"título ajustado (o igual si ya cumple todo)","obs":"qué criterio(s) no se cumplían y qué se ajustó, máx 35 palabras, o null si ya cumplía los 4","ok":true|false}`, `Revisa este título contra los 4 criterios: "${v}". Tema: "${S.tema}". Pregunta de investigación: "${S.pregunta}". SOLO JSON.`, 500);
+    const j=JSON.parse(r.replace(/```json|```/g,'').trim());
+    S.titulo=j.corregido||v; S.tituloEval={ok:!!j.ok, obs:j.obs||null}; stopSpin();
+    if(!j.ok&&j.obs){ if(fb) fb.innerHTML=`<div class="warn-b" style="font-size:13px">Ajuste: ${j.obs}</div><div class="ok-b" style="margin-top:6px">Título corregido: "${S.titulo}"</div>`; }
+    else { if(fb) fb.innerHTML=`<div class="ok-b">Tu título está bien: "${S.titulo}"</div>`; }
+    setTimeout(()=>{ us('"'+S.titulo+'"'); stepConocChat(); }, 1200);
+  }catch(e){ stopSpin(); S.titulo=v; if(fb) fb.innerHTML=apiErr('confirTit()'); }
+  saveState();
+};
+
+// ========== ANTECEDENTES / ESTADO DEL ARTE ==========
+function stepConocChat(){
+  setStep(6);
+  ia(`Antes de proponer apartados para tu marco teórico, cuéntame TODO lo que sepas sobre los antecedentes y el estado del arte de "${S.tema}": autores, estudios, conceptos, datos, experiencias o dudas. Desarrolla cada idea con el mayor detalle posible — entre más amplio sea lo que compartas, más y mejores ideas podremos construir juntos. Yo te iré preguntando para que sigas profundizando.`);
+  S.conoc_chat=[]; conocExchanges=0;
+  renderConocPanel(); saveState();
+}
+let conocExchanges=0;
+function renderConocPanel(){
+  const msgs=S.conoc_chat.map(m=>m.r==='us'?`<div class="cm-us"><div class="cs">Tú</div><div class="ct">${m.t}</div></div>`:`<div class="cm-ia"><div class="cs">🦉 ESCRIBIA</div><div class="ct">${m.t}</div></div>`).join('');
+  const todasIdeas=[...new Set(S.conoc_chat.filter(m=>m.r==='ia'&&m.ideas&&m.ideas.length).flatMap(m=>m.ideas))];
+  const chips=todasIdeas.map(id=>`<div class="idea-chip" draggable="true" ondragstart="ideaDS(event,'${id.replace(/'/g,"\\'")}')">💡 ${id}</div>`).join('');
+  ctrl(`<div class="conoc-wrap" id="cc">${msgs||'<div style="font-style:italic">Empieza escribiendo abajo...</div>'}</div>
+    ${chips?`<div style="background:var(--gl);border-radius:var(--rad2);padding:10px;margin-bottom:10px"><div class="lbl" style="font-size:12px">💡 IDEAS DETECTADAS (arrastra)</div><div class="chips">${chips}</div></div>`:''}
+    <div style="display:flex;gap:9px;margin-bottom:10px"><input type="text" id="ci" placeholder="Escribe tu respuesta..." onkeydown="if(event.key==='Enter')sendConoc()"><button class="pill sm prim" onclick="sendConoc()">Enviar</button></div>
+    <div class="row" style="justify-content:flex-end"><button class="pill prim" onclick="terminarConoc()">Listo — proponer subtemas →</button></div>`);
+  const cc=document.getElementById('cc'); if(cc) cc.scrollTop=cc.scrollHeight;
+}
+window.ideaDS=function(e,idea){ ideaDragging=idea; };
+window.sendConoc=async function(){
+  const inp=document.getElementById('ci'); if(!inp) return;
+  const q=inp.value.trim(); if(!q) return; inp.value='';
+  S.conoc_chat.push({r:'us',t:q}); conocExchanges++; renderConocPanel();
+  const hist=lastMsgs(S.conoc_chat,10).map(m=>`${m.r==='us'?'Estudiante':'ESCRIBIA'}: ${m.t}`).join('\n');
+  try{
+    const sys=`Eres ESCRIBIA Científico, mentor de investigación. Tu prioridad es que el ESTUDIANTE desarrolle y exprese ampliamente lo que ya sabe, no aportar tú el contenido. Respondes en prosa simple sin negritas ni listas, máx 90 palabras. En tus respuestas, primero reconoce brevemente lo que el estudiante compartió y luego haz 1-2 preguntas reflexivas que lo inviten a profundizar más, dar ejemplos, autores o detalles adicionales (evita dar tú la información). Solo si el estudiante ya ha compartido bastante (varias ideas desarrolladas) y detectas posibles apartados del marco teórico basados en SUS aportes, incluye al final: IDEAS_SUBTEMAS:[idea1,idea2] máx 3 — basadas en lo que él dijo, no en ideas nuevas tuyas.`;
+    const r=await api(sys, `Artículo: "${S.titulo}" (estudio ${S.int}, pregunta: "${S.pregunta}"). Historial:\n${hist}\nÚltimo: "${q}".`, 700);
+    const m=r.match(/IDEAS_SUBTEMAS:\[(.*?)\]/);
+    const ideas=m?m[1].split(',').map(s=>s.trim()).filter(Boolean):[];
+    const clean=r.replace(/IDEAS_SUBTEMAS:\[.*?\]/,'').trim();
+    S.conoc_chat.push({r:'ia', t:clean, ideas});
+    if(conocExchanges>=8 && !S.conoc_chat.some(m=>m.ideas?.length)){
+      S.conoc_chat.push({r:'ia', t:'Hemos explorado bastante. ¿Pasamos a proponer subtemas?', ideas:[]});
+    }
+  }catch(e){ S.conoc_chat.push({r:'ia', t:'Error de conexión. Intenta de nuevo.', ideas:[]}); }
+  renderConocPanel(); saveState();
+};
+window.terminarConoc=async function(){
+  if(S.conoc_chat.some(m=>m.r==='us')){
+    iaH(spinH('default')); startSpin('default'); ctrl('');
+    try{
+      const hist=S.conoc_chat.map(m=>`${m.r==='us'?'Estudiante':'ESCRIBIA'}: ${m.t}`).join('\n');
+      const sys=`Eres ESCRIBIA Científico. Resume en un solo párrafo (máx 80 palabras), en tercera persona, los conocimientos previos, autores, conceptos, datos o experiencias que el ESTUDIANTE compartió sobre los antecedentes de su tema, para usarse como contexto breve en pasos posteriores. No agregues información nueva: solo sintetiza lo que él dijo.`;
+      const r=await api(sys, `Tema: "${S.tema}". Conversación:\n${hist}\nSOLO el resumen, sin encabezados ni listas.`, 250);
+      S.conocResumen=r.trim();
+    }catch(e){ S.conocResumen='El estudiante compartió reflexiones iniciales sobre el tema.'; }
+    stopSpin();
+  }
+  us('Listo para proponer mis subtemas'); aliento(); stepProp(); saveState();
+};
+
+// ========== PROPONER APARTADOS DE MARCO TEÓRICO ==========
+function stepProp(){
+  setStep(7);
+  ia(`Propón los apartados o líneas (mínimo 2) para el marco teórico/antecedentes de "${S.titulo}". Estoy preparando ideas relacionadas con tu tema y con lo que conversamos, para que las arrastres si te sirven.`);
+  iaH(spinH('subtemas')); startSpin('subtemas'); ctrl('');
+  fetchPropIdeas(); saveState();
+}
+async function fetchPropIdeas(){
+  const enf=S.enfoques_sel.map(id=>S.enfData.find(e=>e.id===id)?.tit||id).join(', ');
+  const todasIdeas=[...new Set(S.conoc_chat.filter(m=>m.r==='ia'&&m.ideas&&m.ideas.length).flatMap(m=>m.ideas))];
+  const conocTxt=S.conocResumen || (S.conoc_chat||[]).filter(m=>m.r==='us').map(m=>m.t).join(' | ');
+  let iaIdeas=[];
+  try{
+    const sys=`Eres ESCRIBIA Científico. A partir del tema, la pregunta de investigación y los comentarios del estudiante sobre antecedentes, sugieres entre 4 y 6 posibles apartados o líneas para el marco teórico de un artículo científico. Redáctalos como frases cortas (3-6 palabras), relacionados con el tema y, cuando sea posible, con las ideas que el estudiante mencionó. JSON puro sin markdown: {"apartados":["...","..."]}`;
+    const ur=`Tema: "${S.tema}". Título: "${S.titulo}". Pregunta de investigación: "${S.pregunta}". Tipo de estudio: ${S.int}. Enfoques: ${enf}. Ideas que el estudiante compartió sobre antecedentes: ${conocTxt||'(no compartió comentarios)'}. SOLO JSON.`;
+    const txt=await api(sys, ur, 500);
+    iaIdeas=JSON.parse(txt.replace(/```json|```/g,'').trim()).apartados||[];
+  }catch(e){ iaIdeas=[]; }
+  stopSpin();
+  S.propIdeas=[...new Set([...(S.varIdeas||[]), ...todasIdeas, ...iaIdeas])];
+  renderPropPanel(); saveState();
+}
+function renderPropPanel(){
+  const enf=S.enfoques_sel.map(id=>S.enfData.find(e=>e.id===id)?.tit||id).join(', ');
+  const chips=(S.propIdeas||[]).map(id=>`<div class="idea-chip" draggable="true" ondragstart="ideaDS(event,'${id.replace(/'/g,"\\'")}')" ondragend="ideaDragging=null" onclick="chipToTextarea('${id.replace(/'/g,"\\'")}','st')">💡 ${id}</div>`).join('');
+  ctrl(`${chips?`<div style="background:var(--gl);border-radius:var(--rad2);padding:10px;margin-bottom:10px"><div class="lbl" style="font-size:12px">💡 IDEAS RELACIONADAS CON TU TEMA — en computador arrástralas al cuadro de abajo; en celular tócalas para añadirlas</div><div class="chips">${chips}</div></div>`:''}
+    <textarea id="st" rows="4" placeholder="Ej: definiciones conceptuales, antecedentes empíricos, marco contextual..." ondragover="event.preventDefault();this.style.borderColor='var(--g)'" ondragleave="this.style.borderColor='var(--bd2)'" ondrop="dropIdea(event)"></textarea>
+    <div id="prop-count" style="font-size:13px;color:var(--tx3);margin-top:6px">Apartados propuestos: 0 — mínimo 2. Enfoque: ${enf}</div>
+    <div class="row" style="justify-content:flex-end;margin-top:10px"><button class="pill prim" onclick="setProp()">Generar red de apartados →</button></div>`);
+  document.getElementById('st')?.addEventListener('input',()=>{
+    const v=document.getElementById('st')?.value||'';
+    const n=v.includes(',')?v.split(',').filter(s=>s.trim()).length:v.split('\n').filter(s=>s.trim()).length;
+    const el=document.getElementById('prop-count'); if(el) el.textContent=`Apartados propuestos: ${n} — mínimo 2. Enfoque: ${enf}`;
+  });
+}
+window.dropIdea=function(e){
+  e.preventDefault();
+  const ta=document.getElementById('st');
+  if(ta){ ta.style.borderColor='var(--bd2)'; if(ideaDragging) ta.value+=(ta.value?'\n':'')+ideaDragging; }
+  ideaDragging=null;
+};
+window.setProp=function(){
+  let v=document.getElementById('st')?.value.trim(); if(!v) return;
+  let lines=v.includes(',')?v.split(',').map(l=>l.trim()).filter(Boolean):v.split('\n').map(l=>l.trim()).filter(Boolean);
+  if(lines.length<2){ alert('Propón al menos 2 apartados.'); return; }
+  S.propuestos=lines; us(lines.join(', '));
+  iaH(spinH('subtemas')); startSpin('subtemas'); ctrl('');
+  fetchSubtemas(); saveState();
+};
+
+// ========== GENERAR APARTADOS DEL MARCO TEÓRICO ==========
+async function fetchSubtemas(){
+  setStep(8);
+  const total=Math.max(S.parrafos*2, 4);
+  const enf=S.enfoques_sel.map(id=>S.enfData.find(e=>e.id===id)?.tit||id).join(', ');
+  const conocTxt=S.conocResumen || (S.conoc_chat||[]).filter(m=>m.r==='us').map(m=>m.t).join(' | ');
+  try{
+    const sys=`Eres ESCRIBIA Científico. Generas apartados de marco teórico/antecedentes en JSON puro: {"subtemas":[{"id":"A","label":"frase 3-5 palabras","desc":"una oración específica","tipo_parr":"def"}]}. Exactamente ${total} apartados. Apóyate en TODO el conocimiento previo que el estudiante compartió (no solo en sus ideas propuestas) para que la elección de apartados sea coherente con la pregunta de investigación y lo que ya sabe.`;
+    const ur=`Tema: "${S.tema}". Título: "${S.titulo}". Pregunta de investigación: "${S.pregunta}". Objetivo general: "${S.objetivoGeneral}". Tipo de estudio: ${S.int}. Enfoques: ${enf}. Apartados que el estudiante propuso: ${S.propuestos.join(', ')}. Conocimientos previos que compartió sobre antecedentes: ${conocTxt||'no compartió detalles adicionales'}. Genera ${total} apartados de marco teórico que aprovechen ese conocimiento. SOLO JSON.`;
+    const txt=await api(sys, ur, 1500);
+    S.subtemas=JSON.parse(txt.replace(/```json|```/g,'').trim()).subtemas;
+  }catch(e){
+    S.subtemas=Array.from({length:total},(_,i)=>({id:String.fromCharCode(65+i%26), label:S.propuestos[i%S.propuestos.length]||`Apartado ${i+1}`, desc:'Apartado del marco teórico.', tipo_parr:'def'}));
+    iaH(apiErr('fetchSubtemas()'));
+  }
+  stopSpin(); S.seleccionados=[]; S.tipos_parr={};
+  ia(`Red de ${S.subtemas.length} apartados generada. Selecciona exactamente ${S.parrafos} para tu marco teórico.`);
+  showListView(); saveState();
+}
+
+function showListView(){
+  const N=S.parrafos;
+  const items=S.subtemas.map(s=>{
+    const sel=S.seleccionados.includes(s.id);
+    return `<div class="list-item${sel?' sel':''}" onclick="toggleListItem('${s.id}')"><div class="li-check">${sel?'✓':''}</div><div><div class="li-label">${s.label}</div><div class="li-desc">${s.desc}</div></div></div>`;
+  }).join('');
+  ctrl(`<div>Selecciona exactamente ${N} apartados.</div><div>${items}</div>
+    <div style="margin-top:10px"><input type="text" id="add-list-inp" placeholder="Agregar apartado propio…" onkeydown="if(event.key==='Enter')addListIdea()"><button class="pill sm prim" style="margin-top:6px" onclick="addListIdea()">Agregar</button></div>
+    <div class="row" style="margin-top:12px"><span>Elegidos: ${S.seleccionados.length}/${N}</span><button class="pill prim" onclick="confirmSel()" ${S.seleccionados.length!==N?'disabled':''}>Confirmar →</button></div>`);
+}
+window.toggleListItem=function(id){
+  const N=S.parrafos, idx=S.seleccionados.indexOf(id);
+  if(idx>=0) S.seleccionados.splice(idx,1);
+  else if(S.seleccionados.length<N) S.seleccionados.push(id);
+  else alert(`Solo puedes elegir ${N} apartados.`);
+  showListView(); saveState();
+};
+window.addListIdea=function(){
+  const inp=document.getElementById('add-list-inp'); const v=inp?.value.trim(); if(!v) return;
+  const id='Z'+S.subtemas.length;
+  S.subtemas.push({id, label:v, desc:'Apartado añadido.', tipo_parr:'def'});
+  S.propuestos.push(v); inp.value=''; showListView(); saveState();
+};
+
+// ========== RED CIRCULAR (simplificada, sin errores) ==========
+function drawNet(){
+  alert('La vista de red está desactivada temporalmente para evitar errores. Usa la vista de lista para seleccionar los apartados del marco teórico.');
+  showListView();
+}
+
+// ========== COHERENCIA ==========
+window.confirmSel=async function(){
+  setStep(9);
+  iaH(spinH('coherencia')); startSpin('coherencia'); ctrl('');
+  const sel=S.seleccionados.map(id=>S.subtemas.find(s=>s.id===id));
+  await showCoherencia(sel);
+};
+async function showCoherencia(sel){
+  const lista=sel.map(s=>s.label).join(', ');
+  const enf=S.enfoques_sel.map(id=>S.enfData.find(e=>e.id===id)?.tit||id).join(', ');
+  let pos='', mej='', sug='';
+  try{
+    const r=await api('Eres ESCRIBIA Científico. Evalúas la coherencia de los apartados del marco teórico frente a la pregunta de investigación y los objetivos. JSON puro: {"positivo":"máx 40 palabras","mejorar":"máx 40 palabras o null","sugerencia":"máx 40 palabras o null"}', `Título "${S.titulo}", pregunta de investigación "${S.pregunta}", objetivo "${S.objetivoGeneral}", tipo de estudio ${S.int}, enfoques ${enf}. Apartados de marco teórico: ${lista}. SOLO JSON.`, 600);
+    const j=JSON.parse(r.replace(/```json|```/g,'').trim());
+    pos=j.positivo||''; mej=j.mejorar||''; sug=j.sugerencia||'';
+  }catch(e){ pos='La selección cubre aspectos relevantes del tema.'; }
+  stopSpin();
+  let html=`<div style="border-left:5px solid var(--okb); background:var(--ok); padding:12px; margin-bottom:12px"><strong>✅ Lo que está bien</strong><br>${pos}</div>`;
+  if(mej) html+=`<div style="border-left:5px solid var(--warnb); background:var(--warn); padding:12px; margin-bottom:12px"><strong>⚠️ Para mejorar</strong><br>${mej}</div>`;
+  if(sug) html+=`<div style="border-left:5px solid var(--p); background:var(--pl); padding:12px"><strong>💡 Sugerencia</strong><br>${sug}</div>`;
+  iaH(html); aliento();
+  ctrl(`<div class="row"><button class="pill amber" onclick="S.seleccionados=[];showListView()">← Ajustar selección</button><button class="pill prim" onclick="stepArgumentos()">Ver diseños metodológicos sugeridos →</button></div>`);
+  saveState();
+}
+
+// ========== METODOLOGÍA (recomendación de diseño) ==========
+async function stepArgumentos(){
+  setStep(9);
+  iaH(spinH('coherencia')); startSpin('coherencia'); ctrl('');
+  const sel=S.seleccionados.map(id=>S.subtemas.find(s=>s.id===id));
+  try{
+    const sys=`Eres ESCRIBIA Científico. Recomiendas diseños metodológicos para un artículo científico. JSON puro sin markdown: {"metodologias":[{"id":"aut|ejm|cef|ind|ded","nombre":"nombre completo del diseño","definicion":"una oración","razon":"por qué aplica a esta pregunta de investigación"}]} — entre 2 y 4 diseños. NO incluyas estructuras de pasos ni ejemplos largos.`;
+    const ur=`Tema: "${S.tema}". Pregunta de investigación: "${S.pregunta}". Objetivo general: "${S.objetivoGeneral}". Tipo de estudio: ${S.int}. Apartados de marco teórico: ${sel.map(s=>s.label).join(', ')}. Recomienda los diseños metodológicos más pertinentes para responder la pregunta. SOLO JSON.`;
+    const txt=await api(sys, ur, 800);
+    const parsed=JSON.parse(txt.replace(/```json|```/g,'').trim());
+    S.argumentos_rec=parsed.metodologias && parsed.metodologias.length ? parsed.metodologias : [];
+  }catch(e){ S.argumentos_rec=[]; }
+  stopSpin();
+  S.metodologia_sel=null;
+  if(S.argumentos_rec.length){
+    iaH(`<div style="margin-bottom:8px">Para responder tu pregunta de investigación, estos son los diseños metodológicos que más te conviene considerar. Elige UNO para tu artículo:</div>`);
+  } else {
+    iaH(`<div class="explain">No se pudieron generar recomendaciones específicas. Podrás definir tu metodología con tu tutor(a) más adelante.</div>`);
+  }
+  renderArgumentos(); saveState();
+}
+function renderArgumentos(){
+  const cards=(S.argumentos_rec||[]).map((a,i)=>`<div class="enf-card${S.metodologia_sel===i?' sel':''}" style="margin-bottom:10px" onclick="elegirMetodologia(${i})"><span class="echeck">✓</span><div style="font-weight:700;font-size:15px;color:var(--p)">${a.nombre}</div><div class="explain" style="margin-top:5px;padding:8px;font-size:13px">${a.definicion}</div><div style="font-size:13px;color:var(--g);font-style:italic">✓ ${a.razon}</div></div>`).join('');
+  ctrl(`${cards}
+    <div class="row" style="justify-content:space-between;margin-top:6px"><button class="pill amber" onclick="S.seleccionados=[];showListView()">← Ajustar apartados</button><button class="pill prim" onclick="stepTipos()" ${S.argumentos_rec.length&&S.metodologia_sel===null?'disabled':''}>Asignar contenido a cada apartado →</button></div>`);
+}
+window.elegirMetodologia=function(i){
+  S.metodologia_sel=i; renderArgumentos(); saveState();
+};
+function metodoSeleccionado(){
+  if(S.metodologia_sel!==null && S.metodologia_sel!==undefined && S.argumentos_rec && S.argumentos_rec[S.metodologia_sel]) return S.argumentos_rec[S.metodologia_sel];
+  return null;
+}
+
+// ========== SECCIONES (tipo de contenido por apartado del marco teórico) ==========
+function stepTipos(){
+  setStep(10);
+  const sel=S.seleccionados.map(id=>S.subtemas.find(s=>s.id===id));
+  selectedTipoTag=null;
+  ia('Asigna el tipo de contenido teórico que usarás en cada apartado de tu marco teórico: arrástralo (en computador) o tócalo y luego toca el apartado (en celular). Pasa el cursor o mantén presionado sobre cada tipo para ver su definición y ejemplo.');
+  renderTiposPanel(sel); saveState();
+}
+function renderTiposPanel(sel){
+  tiposSelActual=sel;
+  const pool=TIPOS_EXP;
+  const esquema=`<div style="margin-bottom:10px"><div style="font-weight:700;color:var(--p);margin-bottom:6px">📋 Esquema de tu artículo</div>
+    <div class="explain" style="padding:8px;font-size:13px">Introducción (problema, pregunta y objetivos) → Marco teórico: ${sel.map(s=>s.label).join(' → ')} → Metodología → Resultados → Discusión → Conclusiones → Referencias</div></div>`;
+  const tags=pool.map((t,i)=>`<div class="tipo-tag${selectedTipoTag===t.id?' tt-sel':''}" draggable="true" data-idx="${i}" onmouseenter="ttTipo(event,0,${i})" onmouseleave="ttH()" ondragstart="dragTipoStart(event,'${t.id}')" ondragend="ttH()" onclick="selectTipoTag('${t.id}')">${t.label}</div>`).join('');
+  const drops=sel.map(s=>`<div style="margin-bottom:10px"><div style="font-weight:600;color:var(--tx2);margin-bottom:5px">📄 ${s.label}</div><div class="sec-drop" id="drop_${s.id}" ondragover="event.preventDefault();this.classList.add('over')" ondragleave="this.classList.remove('over')" ondrop="dropTipo(event,'${s.id}')" onclick="assignTipoToDrop('${s.id}')">${S.tipos_parr[s.id]?`<div class="assigned">${TODOS_TIPOS.find(t=>t.id===S.tipos_parr[s.id])?.label}<span style="cursor:pointer;margin-left:6px;opacity:.75" onclick="event.stopPropagation();clearTipo('${s.id}')">✕</span></div>`:`<span style="font-style:italic">Arrastra aquí, o toca un tipo arriba y luego toca aquí →</span>`}</div></div>`).join('');
+  ctrl(`${esquema}
+    <div class="hint">Estos son los tipos de contenido teórico disponibles. En computador, arrástralos a cada apartado. En celular, toca un tipo (se resalta) y luego toca el apartado donde quieras colocarlo.</div>
+    <div class="tipo-pool">${tags}</div><div class="divider"></div>${drops}
+    <div class="row" style="justify-content:space-between;margin-top:12px"><button class="pill amber" onclick="S.seleccionados=[];showListView()">← Ajustar selección</button><button class="pill prim" onclick="stepInvest()">Buscar fuentes →</button></div>`);
+}
+let tiposSelActual=[];
+window.selectTipoTag=function(id){
+  selectedTipoTag = (selectedTipoTag===id)?null:id;
+  ttH();
+  renderTiposPanel(tiposSelActual);
+};
+window.assignTipoToDrop=function(sid){
+  if(!selectedTipoTag) return;
+  S.tipos_parr[sid]=selectedTipoTag;
+  selectedTipoTag=null;
+  renderTiposPanel(tiposSelActual); saveState();
+};
+window.dragTipoStart=function(e,id){ dragTipoId=id; };
+window.dropTipo=function(e,sid){
+  e.preventDefault(); e.stopPropagation(); const dropDiv=document.getElementById('drop_'+sid); if(dropDiv) dropDiv.classList.remove('over');
+  if(!dragTipoId) return;
+  S.tipos_parr[sid]=dragTipoId;
+  dragTipoId=null;
+  renderTiposPanel(tiposSelActual); saveState();
+};
+window.clearTipo=function(sid){ delete S.tipos_parr[sid]; renderTiposPanel(tiposSelActual); saveState(); };
+window.ttTipo=function(e,tab,idx){
+  const pool=tab===0?TIPOS_EXP:TIPOS_ARG; const t=pool[idx]; if(!t) return;
+  const tt=document.getElementById('tt');
+  tt.innerHTML=`<div style="font-weight:700;margin-bottom:4px">${t.label}</div><div style="opacity:.88;margin-bottom:5px;font-size:12px">${t.desc}</div><div style="font-size:11px;opacity:.72;border-top:1px solid rgba(255,255,255,.2);padding-top:4px">${t.ej}</div>`;
+  tt.style.display='block'; tt.style.left=Math.min(e.clientX+16,window.innerWidth-280)+'px'; tt.style.top=(e.clientY-10)+'px';
+};
+window.ttH=function(){ const tt=document.getElementById('tt'); if(tt){ tt.style.display='none'; tt.innerHTML=''; } };
+
+// ========== INVESTIGACIÓN ==========
+async function stepInvest(){
+  setStep(11);
+  const sel=S.seleccionados.map(id=>S.subtemas.find(s=>s.id===id));
+  ia('Aquí tienes enlaces de búsqueda para cada apartado de tu marco teórico, en plataformas académicas confiables. Yo te guío hacia dónde buscar — la búsqueda, lectura y selección de las fuentes las haces tú, de forma externa. Cuando ya tengas la referencia o el enlace que vas a usar para un apartado, pégala en el espacio correspondiente y pídeme que la evalúe.');
+  if(!S.fuentes || S.fuentes.length!==sel.length || S.fuentes.some(f=>f.referencia===undefined)){
+    S.fuentes=sel.map(s=>({subtema:s.label, referencia:'', evaluacion:null}));
+  }
+  renderInvestCards(sel); saveState();
+}
+function renderInvestCards(sel){
+  const enc=t=>encodeURIComponent(t+' '+S.tema);
+  const cards=sel.map((s,i)=>{
+    const q=enc(s.label);
+    const links=[
+      {n:'🎓 Google Scholar', u:`https://scholar.google.com/scholar?q=${q}&hl=es`},
+      {n:'📗 Redalyc', u:`https://www.redalyc.org/busquedaArticuloFiltros.oa?query=${q}`},
+      {n:'📘 Scielo', u:`https://search.scielo.org/?q=${q}&lang=es`},
+      {n:'📕 Dialnet', u:`https://dialnet.unirioja.es/buscar/documentos?querysDismax.DOCUMENTO=${q}`},
+      {n:'🔬 ResearchGate', u:`https://www.researchgate.net/search?q=${q}`},
+      {n:'📄 PDF en la web', u:`https://www.google.com/search?q=${q}+filetype:pdf`}
+    ];
+    const linksHtml=links.map(l=>`<a href="#" onclick="abrirFuente('${l.u.replace(/'/g,"\\'")}');return false;">${l.n}</a>`).join('');
+    const f=S.fuentes[i]||{referencia:'',evaluacion:null};
+    return `<div class="srch-card"><div class="srch-tit">📄 ${s.label}</div>
+      <div class="hint" style="font-size:13px;margin:6px 0 8px">Busca en estas plataformas y elige tú las fuentes más fiables y recientes (revisa autor, año de publicación y si es revisada por pares).</div>
+      <div class="srch-links">${linksHtml}</div>
+      <div class="lbl" style="margin-top:10px;font-size:12px">📎 Pega aquí la referencia (APA) o el enlace de la fuente que usarás en este apartado</div>
+      <textarea id="fref-${i}" rows="2" placeholder="Ej: Pérez, J. (2022). Título del artículo. Revista X, 12(3), 45-60. https://...">${(f.referencia||'').replace(/</g,'&lt;')}</textarea>
+      <div class="row" style="justify-content:flex-end;margin-top:6px"><button class="pill xs prim" onclick="evaluarFuente(${i})">🔎 Evaluar esta fuente</button></div>
+      <div id="feval-${i}" style="margin-top:6px">${fuenteEvalHtml(f.evaluacion)}</div>
+      </div>`;
+  }).join('');
+  ctrl(`${cards}<div class="divider"></div><div class="row" style="justify-content:flex-end"><button class="pill prim" onclick="stepCotejo()">Validar esquema →</button></div>`);
+}
+function fuenteEvalHtml(ev){
+  if(!ev) return '';
+  return ev.apta?`<div class="ok-b" style="font-size:13px">✅ ${ev.obs}</div>`:`<div class="warn-b" style="font-size:13px">⚠️ ${ev.obs}</div>`;
+}
+window.evaluarFuente=async function(i){
+  const ta=document.getElementById('fref-'+i); const ref=ta?ta.value.trim():'';
+  if(!ref){ alert('Pega primero la referencia o el enlace de la fuente que vas a usar.'); return; }
+  S.fuentes[i]=S.fuentes[i]||{}; S.fuentes[i].referencia=ref;
+  const fb=document.getElementById('feval-'+i); if(fb) fb.innerHTML=spinH('default'); startSpin('default');
+  try{
+    const sys=`Eres ESCRIBIA Científico. El estudiante te pega una referencia bibliográfica o un enlace que planea usar en un apartado de su marco teórico. Evalúa brevemente: 1) si parece una fuente académica confiable (autor, año, revista/editorial reconocida o repositorio académico); 2) si está razonablemente actualizada (preferible últimos 5-10 años, sin descartar clásicos relevantes); 3) si es pertinente al apartado y tema indicados. Responde en prosa simple, sin negritas ni listas, máximo 45 palabras, en segunda persona. JSON puro sin markdown: {"apta":true|false,"obs":"comentario breve y constructivo"}`;
+    const ur=`Apartado del marco teórico: "${S.fuentes[i].subtema}". Tema del artículo: "${S.tema}". Referencia o enlace pegado por el estudiante: "${ref}". SOLO JSON.`;
+    const r=await api(sys, ur, 250);
+    const j=JSON.parse(r.replace(/```json|```/g,'').trim());
+    S.fuentes[i].evaluacion={apta:!!j.apta, obs:j.obs||''};
+    stopSpin();
+    if(fb) fb.innerHTML=fuenteEvalHtml(S.fuentes[i].evaluacion);
+  }catch(e){ stopSpin(); if(fb) fb.innerHTML=apiErr(`evaluarFuente(${i})`); }
+  saveState();
+};
+window.abrirFuente=function(url){
+  const esMovil=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || window.innerWidth<768;
+  if(esMovil){ window.open(url,'_blank'); return; }
+  const aw=window.screen.availWidth||1200, ah=window.screen.availHeight||800;
+  const w=Math.min(900, Math.round(aw*0.55));
+  window.open(url,'escribia_fuentes',`width=${w},height=${ah},left=${aw-w},top=0,scrollbars=yes,resizable=yes`);
+};
+
+// ========== COTEJO (evaluado por la IA) ==========
+function stepCotejo(){
+  setStep(12);
+  if(S.delimPendiente){
+    ia('Aún tienes pendiente la delimitación. ¿Quieres completarla ahora?');
+    ctrl(`<div class="row"><button class="pill prim" onclick="stepDelim()">Completar delimitación</button><button class="pill" onclick="evaluarCotejoIA()">Saltar</button></div>`);
+    return;
+  }
+  evaluarCotejoIA(); saveState();
+}
+async function evaluarCotejoIA(){
+  ia('Voy a revisar tu esquema con la lista de cotejo y darte mi evaluación.');
+  iaH(spinH('default')); startSpin('default'); ctrl('');
+  const sel=S.seleccionados.map(id=>S.subtemas.find(s=>s.id===id));
+  const enf=S.enfoques_sel.map(id=>S.enfData.find(e=>e.id===id)?.tit||id).join(', ');
+  const d=S.delimitacion||{};
+  const delimTxt=Object.values(d).some(Boolean)?[d.donde,d.cuando,d.poblacion,d.quien,d.otra].filter(Boolean).join(' | '):'no especificada';
+  try{
+    const sys=`Eres ESCRIBIA Científico. Evalúas el esquema de planificación de un artículo científico contra una lista de cotejo, criterio por criterio. Para cada uno determina si SE CUMPLE o NO y da una observación breve y constructiva (máx 26 palabras, en segunda persona dirigida al estudiante). JSON puro sin markdown: {"items":[{"cumple":true|false,"obs":"observación breve"}]} — exactamente ${COTEJO_ITEMS.length} elementos, en el mismo orden de los criterios listados.`;
+    const ur=`Criterios a evaluar:\n${COTEJO_ITEMS.map((c,i)=>`${i+1}. ${c}`).join('\n')}\n\nDatos del esquema — Título: "${S.titulo}". Tema: "${S.tema}". Pregunta de investigación: "${S.pregunta}". Objetivo general: "${S.objetivoGeneral}". Tipo de estudio: ${S.int}. Enfoques: ${enf}. Delimitación: ${delimTxt}. Apartados de marco teórico seleccionados: ${sel.map(s=>`${s.label} (${s.desc})`).join(' | ')}. Diseño metodológico elegido: ${metodoSeleccionado()?.nombre||'no definido'}. Evalúa cada criterio con honestidad académica. SOLO JSON.`;
+    const r=await api(sys, ur, 1200);
+    const j=JSON.parse(r.replace(/```json|```/g,'').trim());
+    S.cotejo=COTEJO_ITEMS.map((c,i)=>({criterio:c, cumple:!!(j.items&&j.items[i]&&j.items[i].cumple), obs:(j.items&&j.items[i]&&j.items[i].obs)||''}));
+  }catch(e){
+    S.cotejo=COTEJO_ITEMS.map(c=>({criterio:c, cumple:true, obs:'No fue posible evaluar este criterio automáticamente.'}));
+  }
+  stopSpin();
+  const rows=S.cotejo.map((c,i)=>`<tr><td style="padding:8px 6px">${i+1}. ${c.criterio}</td><td style="padding:8px 6px;text-align:center;white-space:nowrap">${c.cumple?'✅ Cumple':'⚠️ Por mejorar'}</td><td style="padding:8px 6px;font-size:13px;color:var(--tx2)">${c.obs}</td></tr>`).join('');
+  iaH(`<div style="margin-bottom:8px">Esta es mi evaluación de tu esquema según los criterios académicos:</div><table class="cotejo-table"><thead><tr><th>Criterio</th><th>Resultado</th><th>Observación</th></tr></thead><tbody>${rows}</tbody></table>`);
+  ctrl(`<div class="row" style="justify-content:space-between"><button class="pill amber" onclick="ajustarDesdeCotejo()">← Regresar y ajustar</button><button class="pill prim" onclick="pedirDatosDocente()">Continuar al informe →</button></div>`);
+  saveState();
+}
+window.ajustarDesdeCotejo=function(){
+  ia('Sin problema. ¿A qué parte de tu esquema quieres regresar para ajustarla? Cuando termines, podrás volver al cotejo.');
+  ctrl(`<div class="row" style="flex-wrap:wrap;gap:8px">
+    <button class="pill" onclick="volverTitulo()">📝 Título</button>
+    <button class="pill" onclick="volverApartados()">📚 Apartados del marco teórico</button>
+    <button class="pill" onclick="volverMetodologia()">🧪 Metodología</button>
+    <button class="pill" onclick="volverSecciones()">🗂️ Secciones</button>
+    <button class="pill" onclick="stepInvest()">🔎 Fuentes</button>
+    <button class="pill prim" onclick="evaluarCotejoIA()">↩️ Volver al cotejo</button>
+  </div>`);
+};
+window.volverTitulo=function(){
+  setStep(5);
+  if(S.tituloOpciones){ ia('Aquí tienes de nuevo las opciones para tu título.'); renderTituloPanel(); saveState(); }
+  else stepTitulo();
+};
+window.volverApartados=function(){ setStep(8); showListView(); };
+window.volverMetodologia=function(){
+  setStep(9);
+  if(S.argumentos_rec && S.argumentos_rec.length){ ia('Aquí tienes de nuevo los diseños metodológicos sugeridos. Puedes cambiar tu elección.'); renderArgumentos(); saveState(); }
+  else stepArgumentos();
+};
+window.volverSecciones=function(){
+  setStep(10);
+  const sel=S.seleccionados.map(id=>S.subtemas.find(s=>s.id===id));
+  selectedTipoTag=null;
+  ia('Aquí tienes de nuevo la asignación de tipos de contenido por apartado.');
+  renderTiposPanel(sel); saveState();
+};
+function pedirDatosDocente(){
+  ia('Antes de generar tu informe final, necesito dos datos para identificarlo ante tu docente.');
+  ctrl(`<div class="hint">Este informe es para que tu profesor(a) revise tu proceso de planificación. Tu nombre y paralelo <b>no se registran en ninguna base de datos</b>: solo aparecen impresos en este documento, en tu propio computador.</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div><div class="lbl">Nombre completo</div><input type="text" id="doc-nombre" placeholder="Tu nombre y apellido" value="${S.estudiante?.nombre||''}"></div>
+      <div><div class="lbl">Paralelo</div><input type="text" id="doc-paralelo" placeholder="Ej: 3.º &quot;A&quot;" value="${S.estudiante?.paralelo||''}"></div>
+    </div>
+    <div class="row" style="justify-content:flex-end;margin-top:10px"><button class="pill prim" onclick="confirDatosDocente()">Generar informe →</button></div>`);
+}
+window.confirDatosDocente=function(){
+  const nombre=document.getElementById('doc-nombre')?.value.trim()||'(no indicado)';
+  const paralelo=document.getElementById('doc-paralelo')?.value.trim()||'(no indicado)';
+  S.estudiante={nombre,paralelo};
+  saveState();
+  generarInforme();
+};
+
+// ========== INFORME ==========
+async function generarInforme(){
+  setStep(13);
+  ia('Generando tu informe de planificación: un resumen breve y una retroalimentación.');
+  iaH(spinH('default')); startSpin('default'); ctrl('');
+  const sel=S.seleccionados.map(id=>S.subtemas.find(s=>s.id===id));
+  const enf=S.enfoques_sel.map(id=>S.enfData.find(e=>e.id===id)?.tit||id).join(', ');
+  const tiposTexto=sel.map(s=>{ const tp=S.tipos_parr[s.id]||''; const label=TODOS_TIPOS.find(t=>t.id===tp)?.label||'Sin asignar'; return `${s.label} (${label})`; }).join('; ');
+  const cotejoTexto=(S.cotejo||[]).map(c=>`${c.criterio}: ${c.cumple?'cumple':'por mejorar'}${c.obs?` — ${c.obs}`:''}`).join('\n');
+  const metodoTexto=metodoSeleccionado()?.nombre||S.int;
+  const d=S.delimitacion||{};
+  const delimTexto=Object.values(d).some(Boolean)?[d.donde&&`Lugar: ${d.donde}`,d.cuando&&`Período: ${d.cuando}`,d.poblacion&&`Población y muestra: ${d.poblacion}`,d.quien&&`Variables/unidad de análisis: ${d.quien}`,d.otra&&`Otra dimensión: ${d.otra}`].filter(Boolean).join(' | '):'no especificada';
+  const cotejoFilas=(S.cotejo||[]).map(c=>`<tr><td style="padding:5px;border:1px solid #C8C5EE">${c.criterio}</td><td style="padding:5px;border:1px solid #C8C5EE;text-align:center;white-space:nowrap">${c.cumple?'✅':'⚠️'}</td><td style="padding:5px;border:1px solid #C8C5EE">${c.obs||''}</td></tr>`).join('');
+  const tituloEvalTxt=S.tituloEval?(S.tituloEval.ok?'cumple con los 4 criterios académicos revisados':(S.tituloEval.obs||'se ajustó para cumplir mejor los criterios académicos')):'no fue evaluado';
+  const est=S.estudiante||{nombre:'(no indicado)',paralelo:'(no indicado)'};
+
+  let cuerpo='';
+  try{
+    const sys=`Eres ESCRIBIA Científico. Generas un informe MUY breve en HTML simple (solo <p>, <b>, <ul>, <li>; nada de imágenes, tablas ni markdown), de máximo 150 palabras EN TOTAL, con exactamente dos bloques: <h3>Resumen del trabajo realizado</h3> (un párrafo que sintetice tema, pregunta, objetivo, enfoques, apartados del marco teórico y diseño metodológico) y <h3>Retroalimentación de ESCRIBIA</h3> (2-3 frases con fortalezas y aspectos a mejorar, basadas en la lista de cotejo). Tono cercano, en segunda persona, dirigido al estudiante. Sé conciso.`;
+    const ur=`Título: "${S.titulo}". Tema: "${S.tema}". Pregunta de investigación: "${S.pregunta}". Objetivo general: "${S.objetivoGeneral}". Tipo de estudio: ${S.int}. Enfoques: ${enf}. Apartados del marco teórico (con tipo asignado): ${tiposTexto}. Diseño metodológico recomendado: ${metodoTexto}. Delimitación: ${delimTexto}. El título ${tituloEvalTxt}. Lista de cotejo:\n${cotejoTexto}\nGenera SOLO el HTML de los dos bloques pedidos, máximo 150 palabras en total.`;
+    cuerpo=await api(sys, ur, 450);
+    cuerpo=cuerpo.replace(/```html|```/g,'').trim();
+  }catch(e){
+    cuerpo=`<h3>Resumen del trabajo realizado</h3><p>Has planificado el artículo "${S.titulo}" sobre "${S.tema}", con un enfoque ${(S.int||'').toLowerCase()}. Pregunta de investigación: "${S.pregunta}". Objetivo general: "${S.objetivoGeneral}". Marco teórico: ${tiposTexto}. Diseño metodológico recomendado: ${metodoTexto}.</p><h3>Retroalimentación de ESCRIBIA</h3><p>Revisa la lista de cotejo de este informe para identificar qué aspectos ya cumples y cuáles puedes reforzar antes de comenzar a escribir.</p>`;
+  }
+  stopSpin();
+
+  const fuentesHTML=sel.map(s=>`<div style="margin-bottom:10px;break-inside:avoid"><b>${s.label}</b><div class="fuentes-box" contenteditable="true" data-placeholder="Anota aquí, en formato APA, las fuentes que utilizaste para este apartado..."></div></div>`).join('');
+
+  const w=window.open('','_blank','width=820,height=900,scrollbars=yes');
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>ESCRIBIA Científico — Informe</title><link href="https://fonts.googleapis.com/css2?family=Lora&family=Inter&display=swap" rel="stylesheet"><style>
+@page{size:A4;margin:16mm}
+body{font-family:Inter;max-width:190mm;margin:0 auto;padding:16px;color:#18163A;line-height:1.55;background:#FAFAF8;font-size:13px}
+h1{color:#534AB7;border-bottom:3px solid #534AB7;padding-bottom:8px;font-size:20px}
+h3{color:#534AB7;margin:14px 0 6px;font-size:14px}
+.meta{background:#EEEDFE;padding:10px;border-radius:8px;margin-bottom:14px;font-size:12.5px}
+table{border-collapse:collapse;width:100%;margin-top:4px;font-size:12px}
+.fuentes-box{border:1px solid #C8C5EE;border-radius:6px;min-height:54px;padding:6px 8px;margin-top:3px;font-size:12.5px}
+.fuentes-box:empty:before{content:attr(data-placeholder);color:#9C99C2;font-style:italic}
+.btn{background:#534AB7;color:#fff;border:none;padding:8px 20px;border-radius:24px;cursor:pointer;margin-top:15px;margin-right:8px}
+@media print{ .btn{display:none !important} body{background:#fff} }
+</style></head><body>
+<h1>🦉 ESCRIBIA Científico — Informe de Planificación</h1>
+<div class="meta"><b>Título:</b> ${S.titulo}<br><b>Tema:</b> ${S.tema}<br><b>Pregunta de investigación:</b> ${S.pregunta}<br><b>Objetivo general:</b> ${S.objetivoGeneral}<br><b>Tipo de estudio:</b> ${S.int}<br><b>Enfoques/líneas teóricas:</b> ${enf}<br><b>Estudiante:</b> ${est.nombre} · <b>Paralelo:</b> ${est.paralelo}<br><b>Fecha:</b> ${new Date().toLocaleDateString('es-EC')}</div>
+${cuerpo}
+<h3>Lista de cotejo del esquema</h3>
+<table><thead><tr><th style="padding:5px;border:1px solid #C8C5EE;background:#EEEDFE;text-align:left">Criterio</th><th style="padding:5px;border:1px solid #C8C5EE;background:#EEEDFE">✓</th><th style="padding:5px;border:1px solid #C8C5EE;background:#EEEDFE;text-align:left">Observación</th></tr></thead><tbody>${cotejoFilas}</tbody></table>
+<h3>Diseño metodológico elegido</h3>
+<ul>${metodoSeleccionado()?`<li><b>${metodoSeleccionado().nombre}:</b> ${metodoSeleccionado().definicion}</li>`:'<li>No se seleccionó un diseño metodológico específico.</li>'}</ul>
+<h3>Fuentes por apartado del marco teórico</h3>
+<div class="meta" style="margin-bottom:8px">Anota aquí, en formato APA, las fuentes que utilizaste en cada apartado (puedes escribir directamente en este documento antes de exportarlo a PDF).</div>
+${fuentesHTML}
+<button class="btn" onclick="window.print()">🖨️ Imprimir / PDF</button><button class="btn" onclick="window.close()">Cerrar</button>
+</body></html>`);
+  w.document.close();
+  ctrl(`<div class="ok-b">Informe generado. Puedes completar el espacio de fuentes y luego imprimirlo o guardarlo como PDF (A4) desde la ventana abierta.</div>
+    <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="pill prim" onclick="stepEscritura()">Comenzar la fase de Escritura →</button></div>`);
+  saveState();
+}
+
+// ╔══════════════════════════════════════════════════════════════════╗
+// ║  FASE 2 — ESCRITURA                                                ║
+// ╚══════════════════════════════════════════════════════════════════╝
+function stepEscritura(){
+  setStep(14);
+  if(!S.escritura) S.escritura={borrador:'', nombreArchivo:'', parrafos:[], fichas:[], chat:[]};
+  if(!S.escritura.parrafos || !S.escritura.parrafos.length){
+    const sel=S.seleccionados.map(id=>S.subtemas.find(s=>s.id===id)).filter(Boolean);
+    const metodoTxt=metodoSeleccionado()?.nombre||S.int;
+    S.escritura.parrafos=[
+      {id:'intro', label:'Introducción', tipo:`Presenta el problema, los antecedentes generales del tema "${S.tema}", la pregunta de investigación ("${S.pregunta}"), el objetivo general ("${S.objetivoGeneral}") y la justificación del estudio.`, sugerencia:'Redacta entre 4 y 6 párrafos: 1) presenta el problema y por qué es relevante; 2) sitúa brevemente el tema con datos o antecedentes generales; 3) plantea tu pregunta de investigación y tu objetivo general; 4) justifica el aporte del estudio. No incluyas resultados ni conclusiones todavía.', texto:'', fb:''},
+      ...sel.map(s=>{ const tp=TODOS_TIPOS.find(t=>t.id===S.tipos_parr[s.id]); return {id:s.id, label:'Marco teórico: '+s.label, tipo:(tp?.label || 'Sin tipo asignado')+' — '+(tp?.desc||''), sugerencia:`${tp?.ej?tp.ej+' ':''}Redacta este apartado con tus propias palabras, citando autores en formato APA (Apellido, año) y relacionando la información directamente con tu tema y tu pregunta de investigación.`, texto:'', fb:''}; }),
+      {id:'metodo', label:'Metodología', tipo:`Describe el diseño, la población/muestra, los instrumentos y el procedimiento de recolección y análisis de datos, coherente con un diseño de tipo: ${metodoTxt}.`, sugerencia:'Indica con claridad: tipo y diseño del estudio, población y muestra (o participantes/casos), instrumentos de recolección de datos, y el procedimiento que seguiste para recolectar y analizar la información. Usa lenguaje impersonal (tercera persona o voz pasiva: "se aplicó...", "se seleccionó...").', texto:'', fb:''},
+      {id:'result', label:'Resultados', tipo:'Presenta los hallazgos de forma objetiva (datos, tablas o gráficos descritos en texto), sin interpretarlos todavía.', sugerencia:'Describe lo que encontraste de forma objetiva: cifras, porcentajes, tendencias o citas textuales relevantes (si es cualitativo). Organiza la información según tus variables, categorías o preguntas. Aún no expliques el porqué ni lo compares con la teoría: eso va en la Discusión.', texto:'', fb:''},
+      {id:'discusion', label:'Discusión', tipo:'Interpreta los resultados, contrástalos con los antecedentes del marco teórico y responde a la pregunta de investigación.', sugerencia:'Interpreta tus resultados: explica qué significan, compáralos con lo que encontraste en tu marco teórico/antecedentes (¿coinciden o difieren?, ¿por qué?) y responde explícitamente a tu pregunta de investigación.', texto:'', fb:''},
+      {id:'concl', label:'Conclusiones', tipo:'Sintetiza los hallazgos principales, su relación con el objetivo general, las limitaciones del estudio y recomendaciones para futuras investigaciones.', sugerencia:'Resume en pocas frases tus hallazgos principales, indica si se cumplió tu objetivo general, reconoce las limitaciones de tu estudio (tiempo, muestra, alcance) y propón líneas o preguntas para futuras investigaciones.', texto:'', fb:''}
+    ];
+  }
+  ia('Bienvenido a la fase de Escritura. Aquí podrás subir tu borrador, investigar con apoyo y redactar cada sección de tu artículo (Introducción, Marco teórico, Metodología, Resultados, Discusión y Conclusiones) recibiendo orientación — recuerda que ESCRIBIA nunca escribirá el texto por ti, solo te acompaña.');
+  renderEscritura();
+  saveState();
+}
+function renderEscritura(){
+  const e=S.escritura;
+  ctrl(`
+    <div class="hint">🦉 ESCRIBIA es tu guía, no tu redactor: te doy orientación, retroalimentación y fuentes — el texto lo escribes tú, con tus propias palabras.</div>
+    <div style="margin-bottom:12px">
+      <div class="lbl">📄 Tu borrador o informe de trabajo (opcional)</div>
+      ${e.borrador?`<div class="ok-b" style="font-size:13px">Archivo cargado: <b>${e.nombreArchivo}</b> · <button class="pill xs" style="margin-left:6px" onclick="document.getElementById('borrador-file').click()">Cambiar archivo</button></div>`:`<button class="pill sm" onclick="document.getElementById('borrador-file').click()">📤 Subir borrador (.txt / .md)</button>`}
+      <input type="file" id="borrador-file" accept=".txt,.md,text/plain" style="display:none" onchange="cargarBorrador(event)">
+    </div>
+    <div class="row" style="gap:8px;margin-bottom:12px;flex-wrap:wrap">
+      <button class="pill sm" onclick="toggleInvestPanel()">🔎 Espacio de investigación</button>
+      <button class="pill sm" onclick="toggleApaPanel()">📚 Recomendaciones de escritura y APA</button>
+      <button class="pill sm" onclick="descargarBorrador()">💾 Descargar mi documento</button>
+    </div>
+    <div id="invest-panel"></div>
+    <div id="apa-panel"></div>
+    <div class="divider"></div>
+    <div class="lbl" style="margin-bottom:8px">✍️ Espacios de escritura por párrafo</div>
+    <div id="parrafos-wrap">${renderParrafosHTML()}</div>
+    <div class="row" style="justify-content:space-between;margin-top:6px">
+      <span style="font-size:12px;color:var(--tx3)">Tu progreso se guarda automáticamente en este navegador.</span>
+      <button class="pill prim" onclick="finalizarEscritura()">He terminado de escribir → Revisión final</button>
+    </div>
+  `);
+  bindParrafoInputs();
+}
+function renderParrafosHTML(){
+  return S.escritura.parrafos.map((p,i)=>`
+    <div style="background:#fff;border:2px solid var(--bd);border-radius:var(--rad2);padding:14px;margin-bottom:12px">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px">
+        <div style="font-weight:700;color:var(--p)">📄 ${p.label}</div>
+        <button class="pill xs" onclick="orientarParrafo(${i})">💡 Orientación para este párrafo</button>
+      </div>
+      <div class="explain" style="font-size:13px;padding:8px;margin-bottom:8px"><b>📌 Qué se trabajó / qué corresponde aquí:</b> ${p.tipo}</div>
+      ${p.sugerencia?`<div class="hint" style="font-size:13px;margin-bottom:8px"><b>✅ Qué debes hacer:</b> ${p.sugerencia}</div>`:''}
+      <div id="orient-${i}"></div>
+      <div style="font-size:11px;color:var(--tx3);margin-bottom:4px">🚫 No se permite pegar texto aquí: escribe con tus propias palabras.</div>
+      <textarea id="ptxt-${i}" rows="6" placeholder="Escribe aquí tu ${p.label.toLowerCase()}, con tus propias palabras…" onpaste="event.preventDefault();return false;" ondrop="event.preventDefault();return false;">${(p.texto||'').replace(/</g,'&lt;')}</textarea>
+      <div class="row" style="justify-content:space-between;margin-top:6px">
+        <span style="font-size:12px;color:var(--tx3)" id="pwc-${i}">${(p.texto||'').split(/\s+/).filter(Boolean).length} palabras</span>
+        <button class="pill sm prim" onclick="revisarParrafo(${i})">🔍 Revisar este párrafo</button>
+      </div>
+      <div id="pfb-${i}" style="margin-top:8px">${p.fb||''}</div>
+    </div>
+  `).join('');
+}
+function bindParrafoInputs(){
+  S.escritura.parrafos.forEach((p,i)=>{
+    const ta=document.getElementById('ptxt-'+i);
+    if(ta) ta.addEventListener('input',()=>{
+      S.escritura.parrafos[i].texto=ta.value;
+      const wc=document.getElementById('pwc-'+i); if(wc) wc.textContent=ta.value.split(/\s+/).filter(Boolean).length+' palabras';
+      saveState();
+    });
+  });
+}
+window.cargarBorrador=function(ev){
+  const f=ev.target.files && ev.target.files[0]; if(!f) return;
+  const rd=new FileReader();
+  rd.onload=()=>{ S.escritura.borrador=String(rd.result||''); S.escritura.nombreArchivo=f.name; renderEscritura(); saveState(); };
+  rd.readAsText(f);
+};
+window.descargarBorrador=function(){
+  const cuerpo=S.escritura.parrafos.map(p=>`${p.label.toUpperCase()}\n${p.texto && p.texto.trim() ? p.texto.trim() : '(sección aún sin escribir)'}`).join('\n\n');
+  const contenido=`${S.titulo||'Mi artículo'}\n${'='.repeat((S.titulo||'Mi artículo').length)}\n\n${cuerpo}`;
+  const blob=new Blob([contenido],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`${(S.titulo||'mi-articulo').replace(/[^\wáéíóúñ\- ]/gi,'').slice(0,50)||'mi-articulo'}.txt`;
+  document.body.appendChild(a); a.click(); a.remove();
+};
+window.orientarParrafo=async function(i){
+  const p=S.escritura.parrafos[i]; if(!p) return;
+  const box=document.getElementById('orient-'+i); if(box) box.innerHTML=spinH('default');
+  try{
+    const sys=`Eres ESCRIBIA Científico, mentor de redacción de artículos científicos. NUNCA redactas la sección del estudiante ni das frases listas para copiar y pegar. Solo orientas: explicas la función de la sección dentro del formato IMRyD, cómo desarrollarla paso a paso, qué tipo de evidencias o datos incorporar y cómo citarlos en formato APA. Prosa breve y concreta, máximo 100 palabras, sin escribir contenido del artículo.`;
+    const r=await api(sys, `Sección: "${p.label}" del artículo "${S.titulo}" (tema: "${S.tema}", pregunta de investigación: "${S.pregunta}"). Función esperada: "${p.tipo}". Dame orientación para que el estudiante la escriba él mismo (sin redactarla tú).`, 400);
+    if(box) box.innerHTML=`<div class="explain" style="font-size:13px;padding:8px">${r}</div>`;
+  }catch(e){ if(box) box.innerHTML=apiErr(`orientarParrafo(${i})`); }
+};
+window.revisarParrafo=async function(i){
+  const ta=document.getElementById('ptxt-'+i); const txt=ta?ta.value.trim():'';
+  if(!txt){ alert('Escribe tu párrafo antes de pedir la revisión.'); return; }
+  S.escritura.parrafos[i].texto=txt;
+  const fb=document.getElementById('pfb-'+i); if(fb) fb.innerHTML=spinH('default'); startSpin('default');
+  const p=S.escritura.parrafos[i];
+  try{
+    const sys=`Eres ESCRIBIA Científico. Das retroalimentación FORMATIVA sobre una sección de un artículo científico: claridad, coherencia, cohesión, adecuación a la función esperada dentro del formato IMRyD, rigor académico, uso de citas y normas APA, y oportunidades de mejora. Jamás reescribes ni redactas la sección — solo observaciones y recomendaciones, en segunda persona. JSON puro sin markdown: {"fortalezas":"máx 32 palabras","mejorar":"máx 45 palabras o null","sugerencia":"máx 32 palabras o null"}`;
+    const r=await api(sys, `Función esperada de esta sección: "${p.tipo}". Texto del estudiante:\n"${txt}"\nEvalúa SOLO con base en lo anterior. SOLO JSON.`, 600);
+    const j=JSON.parse(r.replace(/```json|```/g,'').trim());
+    let h=`<div style="border-left:4px solid var(--okb);background:var(--ok);padding:10px;border-radius:0 8px 8px 0;margin-bottom:6px;font-size:13px"><b>✅ Fortalezas:</b> ${j.fortalezas||''}</div>`;
+    if(j.mejorar) h+=`<div style="border-left:4px solid var(--warnb);background:var(--warn);padding:10px;border-radius:0 8px 8px 0;margin-bottom:6px;font-size:13px"><b>⚠️ Para mejorar:</b> ${j.mejorar}</div>`;
+    if(j.sugerencia) h+=`<div style="border-left:4px solid var(--p);background:var(--pl);padding:10px;border-radius:0 8px 8px 0;font-size:13px"><b>💡 Sugerencia:</b> ${j.sugerencia}</div>`;
+    S.escritura.parrafos[i].fb=h; stopSpin();
+    if(fb) fb.innerHTML=h;
+  }catch(e){ stopSpin(); if(fb) fb.innerHTML=apiErr(`revisarParrafo(${i})`); }
+  saveState();
+};
+window.toggleInvestPanel=function(){
+  const p=document.getElementById('invest-panel'); if(!p) return;
+  if(p.innerHTML){ p.innerHTML=''; return; }
+  const ap=document.getElementById('apa-panel'); if(ap) ap.innerHTML='';
+  renderInvestPanel();
+};
+function renderInvestPanel(){
+  const p=document.getElementById('invest-panel'); if(!p) return;
+  S.escritura.chat=S.escritura.chat||[]; S.escritura.fichas=S.escritura.fichas||[];
+  const chat=S.escritura.chat;
+  const msgs=chat.map(m=>m.r==='us'?`<div class="cm-us"><div class="cs">Tú</div><div class="ct">${m.t}</div></div>`:`<div class="cm-ia"><div class="cs">🦉 ESCRIBIA</div><div class="ct">${m.t}</div></div>`).join('');
+  const fichas=S.escritura.fichas.map((f,i)=>`<div class="explain" style="font-size:12px;padding:8px;margin-bottom:6px">${f.replace(/\n/g,'<br>')}<br><button class="pill xs" style="margin-top:5px" onclick="copiarFicha(${i})">📋 Copiar</button></div>`).join('');
+  p.innerHTML=`<div style="background:var(--bg2);border:2px solid var(--bd);border-radius:var(--rad2);padding:12px;margin-bottom:12px">
+    <div class="lbl">🔎 Espacio de investigación</div>
+    <div class="conoc-wrap" id="inv-cc" style="max-height:220px">${msgs||'<div style="font-style:italic">Pregúntame dónde buscar fuentes confiables, qué buscar o sobre algún concepto del tema.</div>'}</div>
+    <div style="display:flex;gap:8px;margin:8px 0"><input type="text" id="inv-chat-i" placeholder="Ej: ¿dónde encuentro estudios confiables sobre...?" onkeydown="if(event.key==='Enter')sendInvestChat()"><button class="pill sm prim" onclick="sendInvestChat()">Enviar</button></div>
+    <div class="row"><button class="pill xs" onclick="generarFichaAPA()">📑 Generar ficha bibliográfica APA de una fuente</button></div>
+    ${fichas?`<div class="lbl" style="font-size:12px;margin-top:10px">📑 Fichas APA generadas</div>${fichas}`:''}
+  </div>`;
+  const cc=document.getElementById('inv-cc'); if(cc) cc.scrollTop=cc.scrollHeight;
+}
+window.sendInvestChat=async function(){
+  const inp=document.getElementById('inv-chat-i'); const q=inp?inp.value.trim():''; if(!q) return; inp.value='';
+  S.escritura.chat.push({r:'us',t:q}); renderInvestPanel();
+  try{
+    const sys=`Eres ESCRIBIA Científico, asistente de investigación académica. Ayudas a localizar información confiable, recomiendas bases de datos y fuentes pertinentes (usa la búsqueda web cuando sea útil), y orientas sobre cómo evaluar la fiabilidad de una fuente. NUNCA redactas secciones ni contenido del artículo del estudiante — solo orientas su búsqueda. Prosa breve, máx 120 palabras.`;
+    const r=await api(sys, `Tema del artículo: "${S.tema}" (título: "${S.titulo}", pregunta de investigación: "${S.pregunta}"). Pregunta del estudiante: "${q}"`, 700, [{"type":"web_search_20250305","name":"web_search","max_uses":2}]);
+    S.escritura.chat.push({r:'ia',t:r});
+  }catch(e){ S.escritura.chat.push({r:'ia',t:'Error de conexión. Intenta de nuevo.'}); }
+  renderInvestPanel(); saveState();
+};
+window.generarFichaAPA=async function(){
+  const datos=prompt('Pega aquí los datos de la fuente (autor, año, título, revista/sitio, URL si la tienes):');
+  if(!datos || !datos.trim()) return;
+  try{
+    const r=await api('Eres ESCRIBIA Científico. A partir de los datos que te da el estudiante, generas UNA ficha bibliográfica en formato APA 7.ª edición (referencia completa) y, en una segunda línea, un resumen de una sola oración sobre el posible aporte de esa fuente al artículo. No inventes datos que no te dieron; si falta algo, indícalo entre corchetes [dato faltante].', `Datos de la fuente proporcionados por el estudiante: ${datos}`, 350);
+    S.escritura.fichas=S.escritura.fichas||[]; S.escritura.fichas.push(r.trim());
+    renderInvestPanel(); saveState();
+  }catch(e){ alert('No se pudo generar la ficha en este momento. Intenta de nuevo.'); }
+};
+window.copiarFicha=function(i){
+  const txt=(S.escritura.fichas[i]||'').replace(/<[^>]+>/g,'');
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(()=>alert('Ficha copiada al portapapeles.')).catch(()=>{});
+};
+window.toggleApaPanel=function(){
+  const p=document.getElementById('apa-panel'); if(!p) return;
+  if(p.innerHTML){ p.innerHTML=''; return; }
+  const ip=document.getElementById('invest-panel'); if(ip) ip.innerHTML='';
+  p.innerHTML=`<div style="background:var(--pl);border:2px solid var(--pm);border-radius:var(--rad2);padding:12px;margin-bottom:12px">
+    <div class="lbl">📚 Recomendaciones permanentes — escritura académica y normas APA</div>
+    <ul style="font-size:13px;line-height:1.8;margin:6px 0 0 18px">
+      <li>Cita siempre que retomes ideas, datos o palabras de otro autor: (Apellido, año) o Apellido (año).</li>
+      <li>Las citas textuales de hasta 40 palabras van entre comillas; las más largas, en bloque sangrado y sin comillas.</li>
+      <li>Toda cita en el texto debe tener su referencia completa al final, en orden alfabético por apellido.</li>
+      <li>Evita el lenguaje coloquial, las muletillas y, salvo que tu institución lo permita, la primera persona.</li>
+      <li>Cuida la cohesión: usa conectores (sin embargo, por lo tanto, asimismo, en consecuencia) entre ideas y párrafos.</li>
+      <li>Antes de pedir retroalimentación, revisa tú mismo concordancia, tildes y puntuación.</li>
+    </ul>
+  </div>`;
+};
+window.finalizarEscritura=function(){
+  if(confirm('¿Ya terminaste de escribir tu artículo y quieres pasar a la revisión final? Podrás volver a esta sección si lo necesitas.')){
+    us('He terminado de escribir mi artículo'); stepRevision();
+  }
+};
+
+// ╔══════════════════════════════════════════════════════════════════╗
+// ║  FASE 3 — REVISIÓN FINAL                                          ║
+// ╚══════════════════════════════════════════════════════════════════╝
+function stepRevision(){
+  setStep(15);
+  if(!S.revision) S.revision={texto:'', nombreArchivo:'', resultado:null, resultadoData:null};
+  ia('Esta es la fase de Revisión final. Sube la versión definitiva de tu artículo y la analizaré con criterios académicos: escritura académica, ortografía y puntuación, estructura IMRyD, cohesión, coherencia entre pregunta-objetivos-resultados-discusión, rigor metodológico, y citas/referencias en normas APA. No reescribiré tu artículo — solo te daré observaciones, fortalezas y recomendaciones.');
+  renderRevision();
+  saveState();
+}
+function renderRevision(){
+  const r=S.revision;
+  ctrl(`
+    ${r.texto?`<div class="ok-b" style="font-size:13px">Versión final cargada: <b>${r.nombreArchivo}</b> · <button class="pill xs" style="margin-left:6px" onclick="document.getElementById('final-file').click()">Cambiar archivo</button></div>`:`<button class="pill sm prim" onclick="document.getElementById('final-file').click()">📤 Subir versión final (.txt / .md)</button>`}
+    <input type="file" id="final-file" accept=".txt,.md,text/plain" style="display:none" onchange="cargarVersionFinal(event)">
+    <div id="rev-resultado" style="margin-top:14px">${r.resultado||''}</div>
+    <div class="row" style="justify-content:flex-end;margin-top:14px;gap:8px">
+      ${r.texto && !r.resultado?`<button class="pill prim" onclick="analizarRevisionFinal()">🔍 Analizar mi artículo</button>`:''}
+      ${r.resultado?`<button class="pill" onclick="S.revision.resultado=null;S.revision.resultadoData=null;renderRevision()">↻ Volver a analizar</button><button class="pill prim" onclick="pedirDatosDocenteFinal()">📄 Generar informe final para el docente</button>`:''}
+    </div>
+  `);
+}
+window.cargarVersionFinal=function(ev){
+  const f=ev.target.files && ev.target.files[0]; if(!f) return;
+  const rd=new FileReader();
+  rd.onload=()=>{ S.revision.texto=String(rd.result||''); S.revision.nombreArchivo=f.name; S.revision.resultado=null; S.revision.resultadoData=null; renderRevision(); saveState(); };
+  rd.readAsText(f);
+};
+window.analizarRevisionFinal=async function(){
+  const box=document.getElementById('rev-resultado'); if(box) box.innerHTML=spinH('default'); startSpin('default');
+  try{
+    const sys=`Eres ESCRIBIA Científico. Analizas la versión final de un artículo científico según estos criterios: escritura académica, ortografía y puntuación, estructura IMRyD (Introducción, Metodología, Resultados, Discusión, Conclusiones), cohesión, coherencia entre pregunta de investigación-objetivos-resultados-discusión, rigor metodológico, y uso de citas/referencias en normas APA. Das observaciones, fortalezas y recomendaciones de mejora, siempre constructivas. NUNCA reescribes ni redactas el artículo. JSON puro sin markdown: {"fortalezas":["hasta 4 frases breves"],"observaciones":["hasta 5 frases breves, una por aspecto a mejorar"],"recomendaciones":["hasta 4 frases breves y accionables"]}`;
+    const ur=`Título: "${S.titulo}". Tema: "${S.tema}". Pregunta de investigación: "${S.pregunta}". Objetivo general: "${S.objetivoGeneral}". Tipo de estudio: ${S.int}.\nTexto del artículo a analizar:\n${(S.revision.texto||'').slice(0,12000)}\n\nAnaliza con los criterios indicados. SOLO JSON.`;
+    const r=await api(sys, ur, 1500);
+    const j=JSON.parse(r.replace(/```json|```/g,'').trim());
+    S.revision.resultadoData=j;
+    const li=arr=>(arr||[]).map(x=>`<li>${x}</li>`).join('');
+    S.revision.resultado=`
+      <div style="border-left:5px solid var(--okb);background:var(--ok);padding:12px;border-radius:0 8px 8px 0;margin-bottom:10px"><b>✅ Fortalezas</b><ul style="margin:6px 0 0 18px;font-size:13px">${li(j.fortalezas)}</ul></div>
+      <div style="border-left:5px solid var(--warnb);background:var(--warn);padding:12px;border-radius:0 8px 8px 0;margin-bottom:10px"><b>⚠️ Observaciones</b><ul style="margin:6px 0 0 18px;font-size:13px">${li(j.observaciones)}</ul></div>
+      <div style="border-left:5px solid var(--p);background:var(--pl);padding:12px;border-radius:0 8px 8px 0"><b>💡 Recomendaciones de mejora</b><ul style="margin:6px 0 0 18px;font-size:13px">${li(j.recomendaciones)}</ul></div>`;
+    stopSpin();
+  }catch(e){ stopSpin(); S.revision.resultado=apiErr('analizarRevisionFinal()'); }
+  renderRevision(); saveState();
+};
+window.pedirDatosDocenteFinal=function(){
+  ia('Para tu informe final, confirmemos los datos de identificación para el/la docente.');
+  ctrl(`<div class="hint">Estos datos no se registran en ninguna base de datos: solo aparecen impresos en este documento, generado en tu propio computador.</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div><div class="lbl">Nombre completo</div><input type="text" id="doc-nombre2" value="${(S.estudiante&&S.estudiante.nombre)||''}"></div>
+      <div><div class="lbl">Paralelo</div><input type="text" id="doc-paralelo2" value="${(S.estudiante&&S.estudiante.paralelo)||''}"></div>
+    </div>
+    <div class="row" style="justify-content:flex-end;margin-top:10px"><button class="pill prim" onclick="generarInformeFinalDocente()">Generar informe final →</button></div>`);
+};
+window.generarInformeFinalDocente=function(){
+  const nombre=(document.getElementById('doc-nombre2')?.value||'').trim()||'(no indicado)';
+  const paralelo=(document.getElementById('doc-paralelo2')?.value||'').trim()||'(no indicado)';
+  S.estudiante={nombre,paralelo};
+  saveState();
+  abrirInformeFinal();
+};
+function abrirInformeFinal(){
+  const j=S.revision.resultadoData||{};
+  const li=arr=>(arr||[]).map(x=>`<li>${x}</li>`).join('');
+  const est=S.estudiante||{nombre:'(no indicado)',paralelo:'(no indicado)'};
+  const w=window.open('','_blank','width=820,height=820,scrollbars=yes');
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>ESCRIBIA Científico — Informe Final</title><link href="https://fonts.googleapis.com/css2?family=Lora&family=Inter&display=swap" rel="stylesheet"><style>body{font-family:Inter;max-width:760px;margin:30px auto;padding:28px;color:#18163A;line-height:1.85;background:#FAFAF8}h1{color:#534AB7;border-bottom:3px solid #534AB7;padding-bottom:10px}h3{color:#534AB7;margin-top:18px}.meta{background:#EEEDFE;padding:12px;border-radius:10px;margin-bottom:16px}.btn{background:#534AB7;color:#fff;border:none;padding:8px 20px;border-radius:24px;cursor:pointer;margin-top:15px}ul{margin-left:18px}pre{white-space:pre-wrap;font-family:Lora,serif;background:#fff;border:1px solid #C8C5EE;border-radius:8px;padding:14px}@media print{.btn{display:none}}</style></head><body>
+<h1>🦉 ESCRIBIA Científico — Informe Final del Artículo</h1>
+<div class="meta"><b>Estudiante:</b> ${est.nombre}<br><b>Paralelo:</b> ${est.paralelo}<br><b>Título del artículo:</b> ${S.titulo}<br><b>Pregunta de investigación:</b> ${S.pregunta}<br><b>Fecha:</b> ${new Date().toLocaleDateString('es-EC')}<br><i>Estos datos son para revisión docente y no se registran en ninguna base de datos; solo constan en este documento.</i></div>
+<h3>📄 Artículo entregado</h3><pre>${(S.revision.texto||'(no se cargó un texto)').replace(/</g,'&lt;')}</pre>
+<h3>🛤️ Proceso de investigación y escritura seguido</h3>
+<p>El estudiante completó la fase de planificación (tema, pregunta de investigación, objetivo general, enfoques, delimitación, título y un marco teórico con ${S.parrafos||0} apartados, junto con un diseño metodológico recomendado) y luego redactó cada sección del artículo (Introducción, Marco teórico, Metodología, Resultados, Discusión y Conclusiones) de forma independiente en la fase de Escritura, recibiendo orientación y retroalimentación formativa de ESCRIBIA en cada sección — sin que la plataforma redactara contenido en su lugar.</p>
+<h3>✅ Fortalezas detectadas en la versión final</h3><ul>${li(j.fortalezas)||'<li>No se registraron.</li>'}</ul>
+<h3>⚠️ Observaciones</h3><ul>${li(j.observaciones)||'<li>No se registraron.</li>'}</ul>
+<h3>💡 Recomendaciones de mejora</h3><ul>${li(j.recomendaciones)||'<li>No se registraron.</li>'}</ul>
+<button class="btn" onclick="window.print()">🖨️ Imprimir / PDF</button><button class="btn" onclick="window.close()">Cerrar</button>
+</body></html>`);
+  w.document.close();
+}
+
+boot();
+</script>
+</body>
+</html>
